@@ -6,65 +6,15 @@
 <title>Notenlezen piano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Music&display=swap" rel="stylesheet">
-<style>
-/* VOICE: rustig, aanmoedigend, als een goede pianoleraar.
-   IDEA: een lessenaar: notenbalk boven, klavier onder.
-   PICTURE: grote notenbalk met één noot, daaronder het klavier dat de toets toont.
-   COLOUR and TYPE: wit papier, inktzwart, vilt-rood als accent; Figtree, Noto Music voor sleutels.
-   LAYOUT: één kolom, max 760px, knoppen groot genoeg voor een iPad op de lessenaar. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#efefef);--soft:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f4f4f2,#1c1c1c);--acc:light-dark(#b3122e,#ff6b7d);--ok:light-dark(#1f7a4d,#56c98f);--key:light-dark(#ffffff,#e9e9e9);--bkey:#1a1a1a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 48px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
-h2{font-size:24px;line-height:1.15;margin:32px 0 8px;font-weight:800}
-h3{font-size:17px;margin:22px 0 4px}
-p{margin:6px 0}.muted{color:var(--soft)}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.mus{font-family:'Noto Music',serif}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/stijl.css">
 </head>
 <body>
 <div class="wrap">
-<style>
-.tabs{display:flex;gap:6px;margin:14px 0 22px;border-bottom:1px solid var(--line)}
-.tabs a{padding:10px 14px;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
-</style>
 <h1>Notenlezen</h1>
 <p class="muted">Vijf minuten per sessie. Zoek de noot op de piano, speel hem, tik dan de naam.</p>
 <nav class="tabs"><a href="#trainer" id="t-trainer">Trainer</a><a href="#week-1" id="t-week">Week 1–2</a></nav>
 
 <section id="v-trainer">
-<style>
-.set{display:grid;gap:12px;margin-bottom:18px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.row>span{width:84px;color:var(--soft);font-size:14px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-size:15px}
-.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.go{min-height:52px;padding:12px 26px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:17px}
-.stage{background:var(--panel);border-radius:16px;padding:14px 14px 18px}
-.top{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);padding:0 4px}
-.bar{height:5px;background:var(--line);border-radius:3px;margin:6px 4px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
-#staff{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
-.fb{text-align:center;min-height:28px;font-weight:600}
-.fb.ok{color:var(--ok)}.fb.no{color:var(--acc)}
-.ans{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 14px}
-.ans button{min-height:58px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-size:22px;font-weight:800;line-height:1.1}
-.ans button small{display:block;font-size:12px;font-weight:400;color:var(--soft)}
-.ans button.ok{border-color:var(--ok);background:var(--ok);color:#fff}.ans button.no{border-color:var(--acc);color:var(--acc)}
-#kb{display:block;width:100%;height:auto}
-.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
-.res div{background:var(--bg);border-radius:12px;padding:12px}
-.res b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.1}
-.res span{font-size:13px;color:var(--soft)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;white-space:nowrap}
-.sec{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;border-radius:10px;font-weight:600}
-</style>
 <div id="setup">
  <div class="set">
   <div class="row"><span>Sleutel</span><div class="seg" data-k="clef"><button data-v="g">Vioolsleutel</button><button data-v="f">Bassleutel</button><button data-v="both">Beide</button></div></div>
@@ -99,14 +49,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;b
 </section>
 
 <section id="v-week" hidden>
-<style>
-.card{background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}
-.ex svg{display:block;height:auto}
-.ex .scroll{overflow-x:auto}
-.ex svg.w{min-width:520px;width:100%}
-ol.plan{padding-left:20px}ol.plan li{margin:8px 0}
-.tag{display:inline-block;font-size:13px;color:var(--soft)}
-</style>
 <h2 style="margin-top:0">Week 1–2: weer op gang komen</h2>
 <p>Vier sessies van 20 minuten. Elke sessie: <b>5 min trainer</b>, <b>5 min van blad</b>, <b>10 min stuk</b>. Zet de metronoom van je PX-860 op <b>60</b>.</p>
 
@@ -141,169 +83,6 @@ ol.plan{padding-left:20px}ol.plan li{margin:8px 0}
 </section>
 </div>
 
-<script>
-{
-const L=10,NAMES=['C','D','E','F','G','A','B'],DO=['do','re','mi','fa','sol','la','si'];
-const CL={g:{bot:30,glyph:'\u{1D11E}',name:'Viool'},f:{bot:18,glyph:'\u{1D122}',name:'Bas'}};
-const POOL={g:{1:[28,32,35,38,39],2:[28,30,31,32,33,34,35,36,37,38],3:[]},f:{1:[17,18,21,24,28],2:[18,19,20,21,22,23,24,25,26,28],3:[]}};
-for(let s=26;s<=42;s++)POOL.g[3].push(s);for(let s=14;s<=30;s++)POOL.f[3].push(s);
-const nm=s=>NAMES[s%7]+Math.floor(s/7);
-const $=id=>document.getElementById(id);
-let st={clef:'g',lvl:'1',n:'30',names:'abc'};
-try{Object.assign(st,JSON.parse(localStorage.getItem('pt.set')||'{}'))}catch(e){}
-
-/* ---- notatie ---- */
-function head(x,y,dur,col){
- const fill=dur>=2?'var(--bg)':col;
- let h=`<ellipse cx="${x}" cy="${y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${y})" fill="${fill}" stroke="${col}" stroke-width="${dur>=2?1.8:1}"/>`;
- return h;
-}
-function ledgers(x,step,bot,col){
- let o='',top=bot+8,yb=bot;
- for(let s=bot-2;s>=step;s-=2)o+=`<line x1="${x-11}" x2="${x+11}" y1="${yy(s,bot)}" y2="${yy(s,bot)}" stroke="${col}" stroke-width="1.3"/>`;
- for(let s=top+2;s<=step;s+=2)o+=`<line x1="${x-11}" x2="${x+11}" y1="${yy(s,bot)}" y2="${yy(s,bot)}" stroke="${col}" stroke-width="1.3"/>`;
- return o;
-}
-let BASE=85;
-const yy=(s,bot,base=BASE)=>base-(s-bot)*L/2;
-function lines(x1,x2,base){let o='';for(let i=0;i<5;i++){const y=base-i*L;o+=`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1"/>`}return o}
-function clef(c,x,base){
- return c==='g'?`<text class="mus" x="${x}" y="${base-10}" font-size="40" fill="var(--ink)">${CL.g.glyph}</text>`
- :`<text class="mus" x="${x}" y="${base-5}" font-size="40" fill="var(--ink)">${CL.f.glyph}</text>`;
-}
-function note(x,step,dur,c,base,col='var(--ink)'){
- const bot=CL[c].bot,y=yy(step,bot,base);
- let o=ledgers(x,step,bot,col).replaceAll(/y(1|2)="([\d.-]+)"/g,(m,a,v)=>`y${a}="${+v-BASE+base}"`);
- o+=head(x,y,dur,col);
- if(dur<4){const up=step<bot+4;o+=up?`<line x1="${x+5.6}" x2="${x+5.6}" y1="${y-1}" y2="${y-34}" stroke="${col}" stroke-width="1.3"/>`:`<line x1="${x-5.6}" x2="${x-5.6}" y1="${y+1}" y2="${y+34}" stroke="${col}" stroke-width="1.3"/>`}
- return o;
-}
-
-/* ---- trainer ---- */
-function drawSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[g.dataset.k]===b.dataset.v)))}
-document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[g.dataset.k]=b.dataset.v;drawSeg();try{localStorage.setItem('pt.set',JSON.stringify(st))}catch(x){}}));
-drawSeg();
-
-let q=[],i=0,t0=0,res=[],locked=false,timer=null;
-function build(){
- const n=+st.n,out=[];let prev=null;
- while(out.length<n){
-  const c=st.clef==='both'?(Math.random()<.5?'g':'f'):st.clef;
-  const p=POOL[c][st.lvl];const s=p[Math.floor(Math.random()*p.length)];
-  const k=c+s;if(k===prev&&p.length>1)continue;prev=k;out.push({c,s});
- }
- return out;
-}
-function ansButtons(){
- $('ans').innerHTML=NAMES.map((n,k)=>`<button data-k="${k}">${st.names==='do'?DO[k]:n}<small>${st.names==='do'?n:DO[k]}</small></button>`).join('');
-}
-function kb(hi,col){
- const W=20,lo=14,hiS=42;let w='',b='';
- for(let s=lo;s<=hiS;s++){const x=(s-lo)*W;const on=hi===s;
-  w+=`<rect x="${x+.5}" y="0.5" width="${W-1}" height="88" rx="2" fill="${on?col:'var(--key)'}" stroke="#888" stroke-width=".8"/>`;
-  if(s%7===0)w+=`<text x="${x+W/2}" y="82" font-size="9" text-anchor="middle" fill="${on?'#fff':'#777'}">${s===28?'mid':'C'}</text>`;
-  if([0,1,3,4,5].includes(s%7)&&s<hiS)b+=`<rect x="${x+W*.68}" y="0.5" width="${W*.64}" height="54" rx="1.5" fill="var(--bkey)"/>`;
- }
- $('kb').innerHTML=w+b;
-}
-function show(){
- const it=q[i];locked=false;
- $('cnt').textContent=`${i+1} / ${q.length}`;$('prog').style.width=(i/q.length*100)+'%';
- $('staff').innerHTML=lines(12,208,BASE)+clef(it.c,16,BASE)+note(130,it.s,4,it.c,BASE);
- $('fb').textContent='';$('fb').className='fb';
- document.querySelectorAll('#ans button').forEach(b=>b.className='');
- kb(null);t0=performance.now();
-}
-function answer(k){
- if(locked||!$('run').offsetParent)return;locked=true;
- const it=q[i],dt=(performance.now()-t0)/1000,ok=k===it.s%7;
- res.push({s:it.s,c:it.c,ok,dt});
- const btn=$('ans').children[k],right=$('ans').children[it.s%7];
- const label=x=>st.names==='do'?DO[x]:NAMES[x];
- if(ok){btn.className='ok';$('fb').textContent='Goed';$('fb').className='fb ok';kb(it.s,'var(--ok)');$('staff').innerHTML=lines(12,208,BASE)+clef(it.c,16,BASE)+note(130,it.s,4,it.c,BASE,'var(--ok)')}
- else{btn.className='no';right.className='ok';$('fb').textContent=`Dat was een ${label(it.s%7)}`;$('fb').className='fb no';kb(it.s,'var(--acc)');
-  if(q.length<+st.n+10)q.splice(Math.min(i+4,q.length),0,{c:it.c,s:it.s});}
- setTimeout(()=>{i++;i>=q.length?finish():show()},ok?550:1600);
-}
-$('ans').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.k)});
-document.addEventListener('keydown',e=>{const k='cdefgab'.indexOf(e.key.toLowerCase());if(k>=0&&!e.metaKey&&!e.ctrlKey)answer(k)});
-setInterval(()=>{if(!locked&&!$('run').hidden)$('clk').textContent=((performance.now()-t0)/1000).toFixed(1).replace('.',',')+' s'},100);
-
-$('start').onclick=$('again').onclick=()=>{q=build();i=0;res=[];ansButtons();$('setup').hidden=true;$('done').hidden=true;$('run').hidden=false;show()};
-$('stop').onclick=()=>{res.length?finish():reset()};
-function reset(){$('run').hidden=true;$('done').hidden=true;$('setup').hidden=false}
-
-const fmt=x=>x.toFixed(1).replace('.',',')+' s';
-function setLabel(){return `${st.clef==='g'?'Viool':st.clef==='f'?'Bas':'Beide'} · niv ${st.lvl}`}
-let lastLine='';
-function finish(){
- $('run').hidden=true;$('done').hidden=false;$('setup').hidden=true;
- const first=new Map();res.forEach(r=>{const k=r.c+r.s;if(!first.has(k))first.set(k,[]);first.get(k).push(r)});
- const good=res.filter(r=>r.ok).length,pct=Math.round(good/res.length*100);
- const okr=res.filter(r=>r.ok),avg=okr.length?okr.reduce((a,r)=>a+r.dt,0)/okr.length:0;
- const stats=[...first.entries()].map(([k,a])=>({k,s:a[0].s,c:a[0].c,miss:a.filter(r=>!r.ok).length,t:a.reduce((x,r)=>x+r.dt,0)/a.length}));
- const slow=[...stats].sort((a,b)=>b.t-a.t)[0];
- $('dtitle').textContent=pct>=90?'Sterk gedaan':pct>=70?'Goed bezig':'Dit niveau kost nog moeite, en dat is prima';
- $('rp').textContent=`${good}/${res.length}`;$('rt').textContent=fmt(avg);
- $('rs').textContent=slow?`${nm(slow.s)} (${CL[slow.c].name.toLowerCase()})`:'–';
- const weak=stats.filter(s=>s.miss||s.t>avg*1.4).sort((a,b)=>b.miss-a.miss||b.t-a.t).slice(0,5);
- $('weak').textContent=weak.length?weak.map(s=>`${nm(s.s)} in de ${CL[s.c].name.toLowerCase()}sleutel${s.miss?` (${s.miss}× fout)`:''}`).join(' · '):'Geen uitschieters. Probeer volgende keer een niveau hoger.';
- const d=new Date(),ds=d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
- lastLine=`${ds} · trainer ${setLabel()} · ${good}/${res.length} (${pct}%) · gem. ${fmt(avg)}`;
- let h=[];try{h=JSON.parse(localStorage.getItem('pt.hist')||'[]')}catch(e){}
- h.unshift({d:ds,set:setLabel(),g:`${good}/${res.length}`,a:fmt(avg)});h=h.slice(0,8);
- try{localStorage.setItem('pt.hist',JSON.stringify(h))}catch(e){}
- const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
- $('hist').innerHTML=h.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.set)}</td><td class="n">${esc(r.g)}</td><td class="n">${esc(r.a)}</td></tr>`).join('');
- $('copied').textContent='';
-}
-$('copy').onclick=()=>{const done=()=>$('copied').textContent='Gekopieerd: '+lastLine;
- try{navigator.clipboard.writeText(lastLine).then(done,()=>$('copied').textContent='Kopiëren lukte niet. Neem over: '+lastLine)}catch(e){$('copied').textContent='Neem over: '+lastLine}};
-
-/* ---- weekblad ---- */
-const C3=21,C4=28;
-const EX=[
- {t:'Oefening 1 · rechterhand, stappen',sub:'Duim (1) op midden-C.',c:'g',f:1,n:[[28,1],[29,1],[30,1],[31,1],[32,2],[30,2],[31,1],[30,1],[29,1],[30,1],[28,4]]},
- {t:'Oefening 2 · rechterhand, sprongen',sub:'Zelfde positie. Lijn → lijn is een sprong.',c:'g',f:1,n:[[28,1],[30,1],[32,1],[30,1],[28,2],[29,2],[30,1],[32,1],[31,1],[29,1],[28,4]]},
- {t:'Oefening 3 · linkerhand, stappen',sub:'Pink (5) op C3: de tweede ruimte van onderen in de bassleutel.',c:'f',f:5,n:[[21,1],[22,1],[23,1],[24,1],[25,2],[24,2],[23,1],[22,1],[21,1],[22,1],[21,4]]},
- {t:'Oefening 4 · linkerhand, sprongen',sub:'Zelfde positie, pink op C3.',c:'f',f:5,n:[[21,1],[23,1],[25,1],[23,1],[24,2],[22,2],[23,1],[21,1],[22,1],[25,1],[21,4]]},
- {t:'Oefening 5 · rechterhand, nieuwe positie',sub:'Duim (1) op G, de tweede lijn. Ankernoot!',c:'g',f:1,n:[[32,1],[33,1],[34,1],[35,1],[36,2],[34,2],[35,1],[33,1],[34,1],[33,1],[32,4]]},
- {t:'Oefening 6 · handen samen',sub:'Rechts duim op C, links pink op C3, de G links met je duim. Eerst handen apart.',gs:1,
-  rh:[[30,1],[29,1],[28,1],[29,1],[30,1],[30,1],[30,2],[29,1],[29,1],[30,1],[29,1],[28,4]],
-  lh:[[21,4],[21,4],[18+7,4],[21,4]],f:3}
-];
-function piece(ex){
- const BW=34,X0=74,beats=ex.gs?16:ex.n.reduce((a,x)=>a+x[1],0),W=X0+beats*BW+8;
- const staves=ex.gs?[['g',ex.rh,85],['f',ex.lh,195]]:[[ex.c,ex.n,85]],H=ex.gs?240:125;
- let o='';
- staves.forEach(([c,ns,base])=>{
-  o+=lines(6,W-4,base)+clef(c,10,base);
-  o+=`<text x="52" y="${base-21}" font-size="19" font-weight="800" text-anchor="middle" fill="var(--ink)">4</text><text x="52" y="${base-1}" font-size="19" font-weight="800" text-anchor="middle" fill="var(--ink)">4</text>`;
-  let b=0;ns.forEach(([s,d],k)=>{const x=X0+b*BW+12;o+=note(x,s,d,c,base);
-   const fg=ex.gs?(c==='g'?3:5):ex.f;if(k===0){const up=c==='g';o+=`<text x="${x}" y="${up?base-48:base+26}" font-size="12" text-anchor="middle" fill="var(--acc)" font-weight="800">${fg}</text>`}
-   b+=d;});
-  for(let m=4;m<beats;m+=4){const x=X0+m*BW-4;o+=`<line x1="${x}" x2="${x}" y1="${base-40}" y2="${base}" stroke="var(--ink)"/>`}
-  o+=`<line x1="${W-9}" x2="${W-9}" y1="${base-40}" y2="${base}" stroke="var(--ink)"/><line x1="${W-5}" x2="${W-5}" y1="${base-40}" y2="${base}" stroke="var(--ink)" stroke-width="3"/>`;
- });
- if(ex.gs)o+=`<line x1="6" x2="6" y1="45" y2="195" stroke="var(--ink)"/>`;
- return `<svg class="w" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ex.t}">${o}</svg>`;
-}
-$('exs').innerHTML=EX.map(ex=>`<div class="card ex"><b>${ex.t}</b><p class="muted" style="font-size:14px">${ex.sub}</p><div class="scroll">${piece(ex)}</div></div>`).join('');
-
-(function anchors(){
- const g=[[28,'midden-C'],[32,'G'],[35,'C'],[38,'F'],[39,'G']],f=[[17,'F'],[18,'G'],[21,'C'],[24,'F'],[28,'midden-C']];
- const W=620;let o='';
- [['g',g,85,10],['f',f,85,320]].forEach(([c,ns,base,x0])=>{
-  o+=lines(x0,x0+290,base)+clef(c,x0+4,base);
-  ns.forEach(([s,lab],k)=>{const x=x0+80+k*46;o+=note(x,s,4,c,base,'var(--acc)');o+=`<text x="${x}" y="125" font-size="12" text-anchor="middle" fill="var(--ink)">${lab}</text>`});
- });
- const sv=$('anchors');sv.setAttribute('viewBox',`0 0 ${W} 135`);sv.innerHTML=o;
-})();
-
-/* ---- routing ---- */
-function route(){const w=location.hash==='#week-1';$('v-week').hidden=!w;$('v-trainer').hidden=w;$('t-week').toggleAttribute('aria-current',w);$('t-trainer').toggleAttribute('aria-current',!w);if(w)$('t-week').setAttribute('aria-current','page');else $('t-trainer').setAttribute('aria-current','page')}
-addEventListener('hashchange',route);route();
-}
-</script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
