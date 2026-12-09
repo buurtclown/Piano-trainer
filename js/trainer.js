@@ -1,15 +1,17 @@
 /* De oefenronde: instellingen, noot tonen, antwoord controleren, tijd meten, resultaat. */
 
-import { NAMES, DO, CL, POOL, nm } from './noten.js';
+import { NAMES, DO, CL, nm } from './noten.js';
 import { BASE, lines, clef, note } from './notatie.js';
 import { tekenKlavier } from './klavier.js';
 import { lees, bewaar } from './opslag.js';
+import { LEVELS, EIS, level, speelbaar, standaardLevel, status, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
 const $ = id => document.getElementById(id);
 const fmt = x => x.toFixed(1).replace('.', ',') + ' s';
 
-/* Instellingen: sleutel, niveau, aantal noten, naamgeving. */
-const st = { clef: 'g', lvl: '1', n: '30', names: 'abc' };
+/* Instellingen: level, aantal noten, naamgeving. Het level wordt niet bewaard:
+   bij openen staat altijd je hoogste vrije level klaar. */
+const st = { level: 1, n: '30', names: 'abc' };
 
 /* Stand van de lopende ronde. */
 let q = [];          // de rij noten van deze ronde
@@ -27,16 +29,24 @@ function drawSeg() {
 }
 
 function setLabel() {
-  return `${st.clef === 'g' ? 'Viool' : st.clef === 'f' ? 'Bas' : 'Beide'} · niv ${st.lvl}`;
+  return `L${st.level} · ${level(st.level).naam}`;
+}
+
+/* ---- levelknoppen ---- */
+function drawLevels() {
+  $('levels').innerHTML = LEVELS.map(l =>
+    `<button data-nr="${l.nr}" aria-pressed="${st.level === l.nr}"${speelbaar(l.nr) ? '' : ' disabled'}><b>${l.nr} · ${l.naam}</b><small>${status(l.nr)}</small></button>`).join('');
+  $('allesvrij').hidden = hoogsteVrij() >= LEVELS.length;
 }
 
 /* ---- ronde ---- */
 function build() {
   const n = +st.n, out = [];
+  const pools = level(st.level).noten, sleutels = Object.keys(pools);
   let prev = null;
   while (out.length < n) {
-    const c = st.clef === 'both' ? (Math.random() < .5 ? 'g' : 'f') : st.clef;
-    const p = POOL[c][st.lvl];
+    const c = sleutels[Math.floor(Math.random() * sleutels.length)];
+    const p = pools[c];
     const s = p[Math.floor(Math.random() * p.length)];
     const k = c + s;
     if (k === prev && p.length > 1) continue;  // niet twee keer dezelfde noot achter elkaar
@@ -90,10 +100,11 @@ function answer(k) {
     // foute noot komt een paar noten later nog eens terug (max. 10 extra per ronde)
     if (q.length < +st.n + 10) q.splice(Math.min(i + 4, q.length), 0, { c: it.c, s: it.s });
   }
-  setTimeout(() => { i++; i >= q.length ? finish() : show(); }, ok ? 550 : 1600);
+  setTimeout(() => { i++; i >= q.length ? finish(true) : show(); }, ok ? 550 : 1600);
 }
 
 function begin() {
+  if (!speelbaar(st.level)) st.level = standaardLevel();
   q = build(); i = 0; res = [];
   ansButtons();
   $('setup').hidden = true; $('done').hidden = true; $('run').hidden = false;
@@ -101,16 +112,49 @@ function begin() {
 }
 
 function reset() {
+  drawLevels();
   $('run').hidden = true; $('done').hidden = true; $('setup').hidden = false;
 }
 
-/* ---- resultaat ---- */
-function finish() {
+/* Melding over het vrijspelen, bovenaan het resultaatscherm. */
+function levelMelding(volledig, pct, avg) {
+  const box = $('lvlmsg'), volgende = st.level + 1;
+  const tijdEis = String(EIS.tijd).replace('.', ',');
+  const eis = `Score ${pct}% (eis ≥${EIS.pct}%) · tijd ${fmt(avg)} (eis ≤${tijdEis} s)`;
+  let kop = '', blij = false;
+  $('next').hidden = true;
+  if (!volledig) {
+    kop = 'Ronde gestopt: telt niet mee voor vrijspelen';
+  } else {
+    const r = verwerkRonde(st.level, pct, avg);
+    if (r.nieuwVrij) {
+      blij = true;
+      kop = `Level ${r.nieuwVrij} vrijgespeeld: ${level(r.nieuwVrij).naam}`;
+      if (level(r.nieuwVrij).binnenkort) kop += ' (komt binnenkort)';
+      else { $('next').hidden = false; $('next').textContent = `Start level ${r.nieuwVrij}`; }
+    } else if (r.telt) {
+      const nog = EIS.rondes - r.reeks;
+      kop = r.gehaald
+        ? `Gehaald! Nog ${nog} ronde zo voor level ${volgende}`
+        : `Nog ${nog} rondes achter elkaar met ≥${EIS.pct}% en ≤${tijdEis} s voor level ${volgende}`;
+    } else {
+      kop = r.gehaald ? 'Eis gehaald' : 'Eis nog niet gehaald';
+    }
+  }
+  box.className = 'lvlmsg' + (blij ? ' blij' : '');
+  box.innerHTML = `<b>${kop}</b><div class="eis">${eis}</div>`;
+}
+
+/* ---- resultaat ----
+   volledig = de ronde is uitgespeeld (niet gestopt); alleen dan telt hij voor vrijspelen. */
+function finish(volledig) {
   $('run').hidden = true; $('done').hidden = false; $('setup').hidden = true;
   const first = new Map();
   res.forEach(r => { const k = r.c + r.s; if (!first.has(k)) first.set(k, []); first.get(k).push(r); });
   const good = res.filter(r => r.ok).length, pct = Math.round(good / res.length * 100);
-  const okr = res.filter(r => r.ok), avg = okr.length ? okr.reduce((a, r) => a + r.dt, 0) / okr.length : 0;
+  // gemiddelde tijd over alle noten, ook de foute
+  const avg = res.reduce((a, r) => a + r.dt, 0) / res.length;
+  levelMelding(volledig, pct, avg);
   const stats = [...first.entries()].map(([k, a]) => ({
     k, s: a[0].s, c: a[0].c,
     miss: a.filter(r => !r.ok).length,
@@ -124,7 +168,7 @@ function finish() {
   const weak = stats.filter(s => s.miss || s.t > avg * 1.4).sort((a, b) => b.miss - a.miss || b.t - a.t).slice(0, 5);
   $('weak').textContent = weak.length
     ? weak.map(s => `${nm(s.s)} in de ${CL[s.c].name.toLowerCase()}sleutel${s.miss ? ` (${s.miss}× fout)` : ''}`).join(' · ')
-    : 'Geen uitschieters. Probeer volgende keer een niveau hoger.';
+    : 'Geen uitschieters. Probeer volgende keer een level hoger.';
   const ds = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
   lastLine = `${ds} · trainer ${setLabel()} · ${good}/${res.length} (${pct}%) · gem. ${fmt(avg)}`;
   let h = lees('pt.hist', []);
@@ -147,14 +191,29 @@ function kopieer() {
 
 /* ---- opstarten: knoppen en toetsen koppelen ---- */
 export function startTrainer() {
-  Object.assign(st, lees('pt.set', {}));
+  const bewaard = lees('pt.set', {}) || {};
+  if (bewaard.n) st.n = bewaard.n;
+  if (bewaard.names) st.names = bewaard.names;
+  st.level = standaardLevel();
   drawSeg();
+  drawLevels();
+  $('levels').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    st.level = +b.dataset.nr;
+    drawLevels();
+  });
+  $('allesvrij').onclick = () => {
+    if (!confirm('Alle levels vrijgeven? Je kunt dan zelf kiezen waar je begint.')) return;
+    alleVrijgeven();
+    drawLevels();
+  };
   document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     st[g.dataset.k] = b.dataset.v;
     drawSeg();
-    bewaar('pt.set', st);
+    bewaar('pt.set', { n: st.n, names: st.names });
   }));
 
   $('ans').addEventListener('click', e => { const b = e.target.closest('button'); if (b) answer(+b.dataset.k); });
@@ -167,6 +226,8 @@ export function startTrainer() {
   }, 100);
 
   $('start').onclick = $('again').onclick = begin;
-  $('stop').onclick = () => { res.length ? finish() : reset(); };
+  $('next').onclick = () => { st.level++; begin(); };
+  $('kies').onclick = reset;
+  $('stop').onclick = () => { res.length ? finish(false) : reset(); };
   $('copy').onclick = kopieer;
 }

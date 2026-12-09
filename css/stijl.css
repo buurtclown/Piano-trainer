@@ -35,6 +35,21 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .go{min-height:52px;padding:12px 26px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:17px}
 .sec{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;border-radius:10px;font-weight:600}
+.sec.klein{border-color:var(--line);color:var(--soft);font-weight:400;font-size:14px}
+
+/* ---- levels ---- */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.levels button{min-height:60px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;text-align:left;line-height:1.25}
+.levels button b{display:block;font-size:16px}
+.levels button small{display:block;font-size:13px;color:var(--soft)}
+.levels button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.levels button[aria-pressed=true] small{color:inherit;opacity:.8}
+.levels button:disabled{cursor:default;opacity:.5}
+.lvlmsg{background:var(--panel);border-radius:12px;padding:12px 14px;margin:8px 0 12px}
+.lvlmsg:empty{display:none}
+.lvlmsg b{display:block;font-size:18px}
+.lvlmsg.blij{background:var(--ok);color:#fff}
+.lvlmsg .eis{font-size:14px;margin-top:2px}
 
 /* ---- trainer: oefenronde ---- */
 .stage{background:var(--panel);border-radius:16px;padding:14px 14px 18px}

@@ -17,13 +17,13 @@
 <section id="v-trainer">
 <div id="setup">
  <div class="set">
-  <div class="row"><span>Sleutel</span><div class="seg" data-k="clef"><button data-v="g">Vioolsleutel</button><button data-v="f">Bassleutel</button><button data-v="both">Beide</button></div></div>
-  <div class="row"><span>Niveau</span><div class="seg" data-k="lvl"><button data-v="1">1 · Ankernoten</button><button data-v="2">2 · In de balk</button><button data-v="3">3 · Hulplijnen</button></div></div>
+  <div class="levels" id="levels" role="group" aria-label="Level"></div>
   <div class="row"><span>Aantal</span><div class="seg" data-k="n"><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div></div>
   <div class="row"><span>Namen</span><div class="seg" data-k="names"><button data-v="abc">C D E</button><button data-v="do">do re mi</button></div></div>
  </div>
  <button class="go" id="start">Start</button>
  <p class="muted" style="margin-top:12px;font-size:14px">Op een toetsenbord kun je ook typen: c d e f g a b. Tijd telt vanaf het moment dat de noot verschijnt, dus inclusief zoeken en spelen.</p>
+ <p style="margin-top:20px"><button class="sec klein" id="allesvrij">Alle levels vrijgeven</button></p>
 </div>
 
 <div id="run" hidden>
@@ -40,10 +40,11 @@
 
 <div id="done" hidden>
  <h2 id="dtitle">Klaar</h2>
+ <div class="lvlmsg" id="lvlmsg" aria-live="polite"></div>
  <div class="res"><div><b id="rp">–</b><span>goed</span></div><div><b id="rt">–</b><span>gem. tijd per noot</span></div><div><b id="rs">–</b><span>traagste noot</span></div></div>
  <h3>Oefen deze nog eens</h3><p id="weak" class="muted"></p>
- <h3>Vorige sessies</h3><div class="scroll"><table><thead><tr><th>Datum</th><th>Instelling</th><th class="n">Goed</th><th class="n">Gem.</th></tr></thead><tbody id="hist"></tbody></table></div>
- <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="again">Nog een ronde</button><button class="sec" id="copy">Kopieer voor oefenlog</button></p>
+ <h3>Vorige sessies</h3><div class="scroll"><table><thead><tr><th>Datum</th><th>Level</th><th class="n">Goed</th><th class="n">Gem.</th></tr></thead><tbody id="hist"></tbody></table></div>
+ <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="next" hidden>Start level 2</button><button class="go" id="again">Nog een ronde</button><button class="sec" id="kies">Ander level</button><button class="sec" id="copy">Kopieer voor oefenlog</button></p>
  <p class="muted" id="copied" style="font-size:14px"></p>
 </div>
 </section>
@@ -68,10 +69,10 @@
 
 <h3>Het schema</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Sessie</th><th>Trainer (5 min)</th><th>Van blad (5 min)</th><th>Stuk (10 min)</th></tr></thead><tbody>
-<tr><td>1</td><td>Viool · niveau 1</td><td>Oefening 1 en 2</td><td>Rechterhand alleen, maten 1–4</td></tr>
-<tr><td>2</td><td>Bas · niveau 1</td><td>Oefening 3 en 4</td><td>Linkerhand alleen, maten 1–4</td></tr>
-<tr><td>3</td><td>Beide · niveau 1</td><td>Oefening 5, daarna 1 opnieuw</td><td>Maten 1–4 samen, metronoom 50</td></tr>
-<tr><td>4</td><td>Viool · niveau 2</td><td>Oefening 6</td><td>Maten 5–8: eerst handen apart</td></tr>
+<tr><td>1</td><td>Level 1 · ankernoten viool</td><td>Oefening 1 en 2</td><td>Rechterhand alleen, maten 1–4</td></tr>
+<tr><td>2</td><td>Level 2 · ankernoten bas</td><td>Oefening 3 en 4</td><td>Linkerhand alleen, maten 1–4</td></tr>
+<tr><td>3</td><td>Level 3 · ankernoten beide</td><td>Oefening 5, daarna 1 opnieuw</td><td>Maten 1–4 samen, metronoom 50</td></tr>
+<tr><td>4</td><td>Level 4 · in de balk</td><td>Oefening 6</td><td>Maten 5–8: eerst handen apart</td></tr>
 </tbody></table></div>
 
 <h3>Het stuk: <i>Sadness and Sorrow</i> (Naruto)</h3>
