@@ -12,7 +12,7 @@ export const LEVELS = [
   { nr: 4, naam: 'In de balk', soort: 'noot', noten: { g: POOL.g[2], f: POOL.f[2] } },
   { nr: 5, naam: 'Hulplijnen', soort: 'noot', noten: { g: POOL.g[3], f: POOL.f[3] } },
   { nr: 6, naam: 'Intervallen herkennen', soort: 'interval', noten: { g: POOL.g[2], f: POOL.f[2] } },
-  { nr: 7, naam: 'Korte frasen (4 noten)', binnenkort: true },
+  { nr: 7, naam: 'Korte frasen (4 noten)', soort: 'frase', noten: { g: POOL.g[2], f: POOL.f[2] } },
   { nr: 8, naam: 'Kruisen en mollen', binnenkort: true },
 ];
 

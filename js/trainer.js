@@ -4,6 +4,7 @@
 import { tekenKlavier } from './klavier.js';
 import * as noot from './noot.js';
 import * as interval from './interval.js';
+import * as frase from './frase.js';
 import { lees, bewaar } from './opslag.js';
 import { LEVELS, EIS, level, speelbaar, standaardLevel, status, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
@@ -14,16 +15,23 @@ const fmt = x => x.toFixed(1).replace('.', ',') + ' s';
    bij openen staat altijd je hoogste vrije level klaar. */
 const st = { level: 1, n: '30', names: 'abc' };
 
-const SOORTEN = { noot, interval };
+const SOORTEN = { noot, interval, frase };
 let soort = noot;    // soort van de lopende ronde
 
 /* Stand van de lopende ronde. */
 let q = [];          // de rij vragen van deze ronde
+let qStart = 0;      // aantal vragen bij de start (voor het maximum aan herhalingen)
 let i = 0;           // welke vraag nu aan de beurt is
-let t0 = 0;          // moment waarop de huidige vraag verscheen
+let j = 0;           // welk antwoord binnen de vraag (bij een frase: noot 0..3)
+let uitslag = [];    // goed/fout per antwoord binnen de huidige vraag
+let t0 = 0;          // moment waarop de huidige vraag verscheen (of het vorige antwoord gegeven werd)
 let res = [];        // antwoorden tot nu toe
-let locked = false;  // true tussen antwoord en volgende noot
+let locked = false;  // true tussen antwoord en volgende vraag
 let lastLine = '';   // regel voor "Kopieer voor oefenlog"
+
+/* Hoeveel antwoorden een vraag heeft, en het deel dat bij antwoord j hoort. */
+const delen = it => soort.delen ? soort.delen(it) : 1;
+const deel = (it, j) => soort.item ? soort.item(it, j) : it;
 
 /* ---- instellingen ---- */
 function drawSeg() {
@@ -45,12 +53,14 @@ function drawLevels() {
 
 /* ---- ronde ---- */
 function tekenBalk(it, col) {
-  $('staff').innerHTML = soort.teken(it, col);
+  $('staff').innerHTML = soort.teken(it, col, { j, uitslag, names: st.names });
 }
 
 function show() {
   const it = q[i];
   locked = false;
+  j = 0;
+  uitslag = [];
   $('cnt').textContent = `${i + 1} / ${q.length}`;
   $('prog').style.width = (i / q.length * 100) + '%';
   tekenBalk(it);
@@ -63,33 +73,45 @@ function show() {
 
 function answer(k) {
   if (locked || !$('run').offsetParent) return;
-  locked = true;
-  const it = q[i], dt = (performance.now() - t0) / 1000, goedK = soort.juist(it), ok = k === goedK;
-  res.push({ v: it, ok, dt });
+  const it = q[i], n = delen(it), d = deel(it, j);
+  const nu = performance.now(), dt = (nu - t0) / 1000, goedK = soort.juist(d), ok = k === goedK;
+  res.push({ v: d, ok, dt });
+  uitslag[j] = ok;
+  j++;
+  const klaar = j >= n;  // alle antwoorden van deze vraag gegeven?
+  if (klaar) locked = true;
+  else t0 = nu;          // volgende noot van de frase: tijd loopt vanaf nu
+
+  document.querySelectorAll('#ans button').forEach(b => b.className = '');
   const btn = $('ans').children[k], right = $('ans').children[goedK];
   if (ok) {
     btn.className = 'ok';
     $('fb').textContent = 'Goed';
     $('fb').className = 'fb ok';
-    tekenKlavier($('kb'), soort.klavier(it), 'var(--ok)');
-    tekenBalk(it, 'var(--ok)');
+    tekenKlavier($('kb'), soort.klavier(d), 'var(--ok)');
   } else {
     btn.className = 'no';
     right.className = 'ok';
-    $('fb').textContent = soort.uitleg(it, st.names);
+    $('fb').textContent = soort.uitleg(d, st.names);
     $('fb').className = 'fb no';
-    tekenKlavier($('kb'), soort.klavier(it), 'var(--acc)');
-    // foute vraag komt een paar beurten later nog eens terug (max. 10 extra per ronde)
-    if (q.length < +st.n + 10) q.splice(Math.min(i + 4, q.length), 0, { ...it });
+    tekenKlavier($('kb'), soort.klavier(d), 'var(--acc)');
   }
-  setTimeout(() => { i++; i >= q.length ? finish(true) : show(); }, ok ? 550 : 1600);
+  // bij één antwoord per vraag wordt de hele balk groen; bij een frase kleurt elke noot apart
+  tekenBalk(it, n === 1 && ok ? 'var(--ok)' : undefined);
+  if (!klaar) return;
+
+  const allesGoed = uitslag.every(Boolean);
+  // foute vraag komt een paar beurten later nog eens terug (max. ongeveer 10 extra antwoorden per ronde)
+  if (!allesGoed && q.length < qStart + Math.ceil(10 / n)) q.splice(Math.min(i + 4, q.length), 0, { ...it });
+  const wacht = n === 1 ? (ok ? 550 : 1600) : (allesGoed ? 900 : 1800);
+  setTimeout(() => { i++; i >= q.length ? finish(true) : show(); }, wacht);
 }
 
 function begin() {
   if (!speelbaar(st.level)) st.level = standaardLevel();
   const lvl = level(st.level);
   soort = SOORTEN[lvl.soort];
-  q = soort.maakRonde(lvl, +st.n); i = 0; res = [];
+  q = soort.maakRonde(lvl, +st.n); qStart = q.length; i = 0; res = [];
   $('ans').innerHTML = soort.knoppen(st.names);
   $('hint').textContent = soort.hint;
   $('hint').hidden = !soort.hint;
