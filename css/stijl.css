@@ -65,6 +65,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ans button small{display:block;font-size:12px;font-weight:400;color:var(--soft)}
 .ans button.ok{border-color:var(--ok);background:var(--ok);color:#fff}
 .ans button.no{border-color:var(--acc);color:var(--acc)}
+.hint{margin:-4px 4px 12px;font-size:14px;color:var(--soft);text-align:center}
 #kb{display:block;width:100%;height:auto}
 
 /* ---- trainer: resultaat ---- */

@@ -3,15 +3,15 @@
 import { POOL } from './noten.js';
 import { lees, bewaar } from './opslag.js';
 
-/* Elk level: nummer, naam en welke noten (per sleutel) erin voorkomen.
+/* Elk level: nummer, naam, soort vraag (noot of interval) en welke noten (per sleutel) erin voorkomen.
    binnenkort = nog niet gebouwd. */
 export const LEVELS = [
-  { nr: 1, naam: 'Ankernoten viool', noten: { g: POOL.g[1] } },
-  { nr: 2, naam: 'Ankernoten bas', noten: { f: POOL.f[1] } },
-  { nr: 3, naam: 'Ankernoten beide', noten: { g: POOL.g[1], f: POOL.f[1] } },
-  { nr: 4, naam: 'In de balk', noten: { g: POOL.g[2], f: POOL.f[2] } },
-  { nr: 5, naam: 'Hulplijnen', noten: { g: POOL.g[3], f: POOL.f[3] } },
-  { nr: 6, naam: 'Intervallen herkennen', binnenkort: true },
+  { nr: 1, naam: 'Ankernoten viool', soort: 'noot', noten: { g: POOL.g[1] } },
+  { nr: 2, naam: 'Ankernoten bas', soort: 'noot', noten: { f: POOL.f[1] } },
+  { nr: 3, naam: 'Ankernoten beide', soort: 'noot', noten: { g: POOL.g[1], f: POOL.f[1] } },
+  { nr: 4, naam: 'In de balk', soort: 'noot', noten: { g: POOL.g[2], f: POOL.f[2] } },
+  { nr: 5, naam: 'Hulplijnen', soort: 'noot', noten: { g: POOL.g[3], f: POOL.f[3] } },
+  { nr: 6, naam: 'Intervallen herkennen', soort: 'interval', noten: { g: POOL.g[2], f: POOL.f[2] } },
   { nr: 7, naam: 'Korte frasen (4 noten)', binnenkort: true },
   { nr: 8, naam: 'Kruisen en mollen', binnenkort: true },
 ];

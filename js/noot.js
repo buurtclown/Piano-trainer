@@ -1,0 +1,45 @@
+/* Soort "noot": één noot op de balk, jij kiest de naam (level 1–5).
+
+   Elke soort (noot, interval, ...) levert dezelfde set functies aan de trainer:
+   maakRonde, knoppen, toets, teken, klavier, juist, uitleg, groep, label, zwak. */
+
+import { NAMES, DO, CL, nm } from './noten.js';
+import { BASE, lines, clef, note } from './notatie.js';
+
+const kies = a => a[Math.floor(Math.random() * a.length)];
+
+export const eenheid = 'noot';
+export const hint = '';
+
+/* Een rij van n vragen. Een vraag = { c: sleutel, s: stap }. */
+export function maakRonde(lvl, n) {
+  const pools = lvl.noten, sleutels = Object.keys(pools), out = [];
+  let prev = null;
+  while (out.length < n) {
+    const c = kies(sleutels), p = pools[c], s = kies(p);
+    const k = c + s;
+    if (k === prev && p.length > 1) continue;  // niet twee keer dezelfde noot achter elkaar
+    prev = k;
+    out.push({ c, s });
+  }
+  return out;
+}
+
+/* De zeven antwoordknoppen. */
+export function knoppen(names) {
+  return NAMES.map((n, k) =>
+    `<button data-k="${k}">${names === 'do' ? DO[k] : n}<small>${names === 'do' ? n : DO[k]}</small></button>`).join('');
+}
+
+/* Toets op het toetsenbord → knopnummer (of -1). */
+export const toets = key => 'cdefgab'.indexOf(key.toLowerCase());
+
+export const teken = (v, col) => lines(12, 208, BASE) + clef(v.c, 16, BASE) + note(130, v.s, 4, v.c, BASE, col);
+export const klavier = v => [v.s];
+export const juist = v => v.s % 7;
+export const uitleg = (v, names) => `Dat was een ${names === 'do' ? DO[v.s % 7] : NAMES[v.s % 7]}`;
+
+/* Voor het resultaatscherm: groep (wat telt als "dezelfde"), korte en lange naam. */
+export const groep = v => v.c + v.s;
+export const label = v => `${nm(v.s)} (${CL[v.c].name.toLowerCase()})`;
+export const zwak = v => `${nm(v.s)} in de ${CL[v.c].name.toLowerCase()}sleutel`;
