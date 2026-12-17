@@ -2,14 +2,12 @@
    Je antwoordt door de juiste toets te tikken op een klavier van één octaaf.
    C♯ en D♭ zijn dezelfde toets, dus allebei goed. */
 
-import { NAMES, DO, CL } from './noten.js';
+import { NAMES, DO, CL, WIT, stapMidi } from './noten.js';
 import { BASE, lines, clef, note, voorteken } from './notatie.js';
 import { gewicht, kiesGewogen } from './geheugen.js';
 
 const kies = a => a[Math.floor(Math.random() * a.length)];
 
-/* Halve tonen boven C van elke witte toets (C D E F G A B). */
-const WIT = [0, 2, 4, 5, 7, 9, 11];
 const TEKEN = { 1: '♯', '-1': '♭', 0: '' };
 
 export const vak = 'voorteken';   // naam in het geheugen voor slim herhalen
@@ -71,6 +69,11 @@ export const teken = (v, col) => lines(12, 208, BASE) + clef(v.c, 16, BASE)
   + voorteken(111, v.s, v.a, v.c, BASE, col) + note(130, v.s, 4, v.c, BASE, col);
 export const klavier = v => [{ s: v.s, a: v.a }];
 export const juist = v => (WIT[v.s % 7] + v.a + 12) % 12;
+
+/* Microfoon: verwachte pianotoets, en de knop bij een gespeelde toets. */
+export const midi = v => stapMidi(v.s, v.a);
+export const knopVoorMidi = m => m % 12;
+export const toonNaam = v => naam(v, 'abc') + Math.floor(v.s / 7);  // bijv. "B♭4"
 
 export function uitleg(v, names) {
   const n = naam(v, names), letter = naam({ s: v.s, a: 0 }, names);

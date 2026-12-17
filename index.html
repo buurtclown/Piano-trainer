@@ -19,6 +19,7 @@
  <div class="set">
   <div class="levels" id="levels" role="group" aria-label="Level"></div>
   <div class="row"><span>Aantal</span><div class="seg" data-k="n"><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div></div>
+  <div class="row"><span>Antwoord</span><div class="seg" data-k="mode"><button data-v="tik">Tikken</button><button data-v="mic">🎤 Piano spelen</button></div></div>
   <div class="row"><span>Namen</span><div class="seg" data-k="names"><button data-v="abc">C D E</button><button data-v="do">do re mi</button></div></div>
  </div>
  <button class="go" id="start">Start</button>
@@ -44,6 +45,7 @@
   <div class="bar"><i id="prog"></i></div>
   <svg id="staff" viewBox="0 0 220 130" role="img" aria-label="Notenbalk"></svg>
   <div class="fb" id="fb" aria-live="polite"></div>
+  <p class="luister" id="luister" hidden><span class="lamp" id="lamp"></span><span id="lhoor">Luistert…</span></p>
   <div class="ans" id="ans"></div>
   <p class="hint" id="hint" hidden></p>
   <svg id="kb" viewBox="0 0 580 90" aria-hidden="true"></svg>

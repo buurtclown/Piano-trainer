@@ -20,5 +20,11 @@ export const POOL = {
 for (let s = 26; s <= 42; s++) POOL.g[3].push(s);
 for (let s = 14; s <= 30; s++) POOL.f[3].push(s);
 
+/* Halve tonen boven C van elke witte toets (C D E F G A B). */
+export const WIT = [0, 2, 4, 5, 7, 9, 11];
+
+/* Stap (+ eventueel kruis 1 / mol -1) → MIDI-nummer van de pianotoets. Stap 28 (C4) = 60. */
+export const stapMidi = (s, a = 0) => 12 * (Math.floor(s / 7) + 1) + WIT[s % 7] + a;
+
 /* Naam met octaaf, bijv. 28 → "C4". */
 export const nm = s => NAMES[s % 7] + Math.floor(s / 7);

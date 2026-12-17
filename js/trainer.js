@@ -8,6 +8,8 @@ import * as frase from './frase.js';
 import * as voorteken from './voorteken.js';
 import { lees, bewaar } from './opslag.js';
 import { onthoud, isZwak } from './geheugen.js';
+import { startMicrofoon, stopMicrofoon, microfoonAan } from './microfoon.js';
+import { midiNaam } from './toonhoogte.js';
 import { LEVELS, EIS, level, speelbaar, standaardLevel, status, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
 const $ = id => document.getElementById(id);
@@ -15,7 +17,7 @@ const fmt = x => x.toFixed(1).replace('.', ',') + ' s';
 
 /* Instellingen: level, aantal noten, naamgeving. Het level wordt niet bewaard:
    bij openen staat altijd je hoogste vrije level klaar. */
-const st = { level: 1, n: '30', names: 'abc' };
+const st = { level: 1, n: '30', names: 'abc', mode: 'tik' };  // mode: 'tik' of 'mic' (piano spelen)
 
 const SOORTEN = { noot, interval, frase, voorteken };
 let soort = noot;    // soort van de lopende ronde
@@ -73,10 +75,12 @@ function show() {
   t0 = performance.now();
 }
 
-function answer(k) {
+/* k = gekozen knop (-1 = geen knop, bijv. een zwarte toets gespeeld bij level 1–5).
+   fout = tekst als de microfoon een verkeerde toets hoorde (dan is het altijd fout, ook bij de juiste letter). */
+function answer(k, fout = '') {
   if (locked || !$('run').offsetParent) return;
   const it = q[i], n = delen(it), d = deel(it, j);
-  const nu = performance.now(), dt = (nu - t0) / 1000, goedK = soort.juist(d), ok = k === goedK;
+  const nu = performance.now(), dt = (nu - t0) / 1000, goedK = soort.juist(d), ok = !fout && k === goedK;
   res.push({ v: d, ok, dt });
   onthoud(soort.vak, soort.groep(d), ok, dt);  // slim herhalen
   uitslag[j] = ok;
@@ -93,9 +97,9 @@ function answer(k) {
     $('fb').className = 'fb ok';
     tekenKlavier($('kb'), soort.klavier(d), 'var(--ok)');
   } else {
-    btn.className = 'no';
+    if (btn && k !== goedK) btn.className = 'no';
     right.className = 'ok';
-    $('fb').textContent = soort.uitleg(d, st.names);
+    $('fb').textContent = fout || soort.uitleg(d, st.names);
     $('fb').className = 'fb no';
     tekenKlavier($('kb'), soort.klavier(d), 'var(--acc)');
   }
@@ -110,6 +114,33 @@ function answer(k) {
   setTimeout(() => { i++; i >= q.length ? finish(true) : show(); }, wacht);
 }
 
+/* ---- piano spelen (microfoon) ---- */
+const micKan = () => st.mode === 'mic' && !!soort.midi;  // level 6 (intervallen) blijft tikken
+
+/* De microfoon hoorde een nieuwe aanslag. */
+function gehoord(noot) {
+  $('lhoor').textContent = 'Ik hoor: ' + midiNaam(noot.midi);
+  if (locked || $('run').hidden || !micKan()) return;
+  const d = deel(q[i], j), moet = soort.midi(d), m = noot.midi;
+  if (m === moet) return answer(soort.juist(d));
+  let tekst = `Je speelde ${midiNaam(m)}, het was ${soort.toonNaam(d)}`;
+  if ((m - moet) % 12 === 0) {
+    const oct = Math.abs(m - moet) / 12;
+    tekst = `Juiste noot, maar ${oct === 1 ? 'een octaaf' : oct + ' octaven'} te ${m < moet ? 'laag' : 'hoog'}`;
+  }
+  answer(soort.knopVoorMidi(m), tekst);
+}
+
+async function micStart() {
+  $('luister').hidden = st.mode !== 'mic';
+  if (st.mode !== 'mic') return stopMicrofoon();
+  if (!soort.midi) { $('lhoor').textContent = 'Bij intervallen tik je het antwoord'; return; }
+  if (microfoonAan()) { $('lhoor').textContent = 'Luistert… speel de noot'; return; }
+  $('lhoor').textContent = 'Microfoon aanzetten…';
+  const fout = await startMicrofoon(gehoord, ({ live }) => $('lamp').classList.toggle('aan', !!live));
+  $('lhoor').textContent = fout ? fout + ' Tikken werkt gewoon.' : 'Luistert… speel de noot';
+}
+
 function begin() {
   if (!speelbaar(st.level)) st.level = standaardLevel();
   const lvl = level(st.level);
@@ -121,9 +152,11 @@ function begin() {
   $('hint').hidden = !soort.hint;
   $('setup').hidden = true; $('done').hidden = true; $('run').hidden = false;
   show();
+  micStart();  // direct na de tik op Start: de iPad staat de microfoon alleen zo toe
 }
 
 function reset() {
+  stopMicrofoon();
   drawLevels();
   $('run').hidden = true; $('done').hidden = true; $('setup').hidden = false;
 }
@@ -218,6 +251,7 @@ export function startTrainer() {
   const bewaard = lees('pt.set', {}) || {};
   if (bewaard.n) st.n = bewaard.n;
   if (bewaard.names) st.names = bewaard.names;
+  if (bewaard.mode) st.mode = bewaard.mode;
   st.level = standaardLevel();
   drawSeg();
   drawLevels();
@@ -237,7 +271,7 @@ export function startTrainer() {
     if (!b) return;
     st[g.dataset.k] = b.dataset.v;
     drawSeg();
-    bewaar('pt.set', { n: st.n, names: st.names });
+    bewaar('pt.set', { n: st.n, names: st.names, mode: st.mode });
   }));
 
   $('ans').addEventListener('click', e => { const b = e.target.closest('button'); if (b) answer(+b.dataset.k); });
