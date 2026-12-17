@@ -5,22 +5,24 @@
 
 import { NAMES, DO, CL, nm } from './noten.js';
 import { BASE, lines, clef, note } from './notatie.js';
+import { gewicht, kiesGewogen } from './geheugen.js';
 
-const kies = a => a[Math.floor(Math.random() * a.length)];
-
+export const vak = 'noot';   // naam in het geheugen voor slim herhalen
 export const eenheid = 'noot';
 export const hint = '';
 
-/* Een rij van n vragen. Een vraag = { c: sleutel, s: stap }. */
+/* Een rij van n vragen. Een vraag = { c: sleutel, s: stap }.
+   Zwakke noten (slim herhalen) worden tot 3× zo vaak gekozen. */
 export function maakRonde(lvl, n) {
-  const pools = lvl.noten, sleutels = Object.keys(pools), out = [];
+  const opties = [];
+  for (const c in lvl.noten) lvl.noten[c].forEach(s => opties.push({ c, s }));
+  const out = [];
   let prev = null;
   while (out.length < n) {
-    const c = kies(sleutels), p = pools[c], s = kies(p);
-    const k = c + s;
-    if (k === prev && p.length > 1) continue;  // niet twee keer dezelfde noot achter elkaar
-    prev = k;
-    out.push({ c, s });
+    const v = kiesGewogen(opties, o => gewicht(vak, groep(o)));
+    if (groep(v) === prev && opties.length > 1) continue;  // niet twee keer dezelfde noot achter elkaar
+    prev = groep(v);
+    out.push({ ...v });
   }
   return out;
 }

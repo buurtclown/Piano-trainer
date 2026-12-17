@@ -2,25 +2,30 @@
    Alleen het aantal stappen telt (2 t/m 8), nog niet groot of klein. */
 
 import { BASE, lines, clef, note } from './notatie.js';
+import { gewicht, kiesGewogen } from './geheugen.js';
 
 const kies = a => a[Math.floor(Math.random() * a.length)];
 
 /* Index = afstand in stappen (1 = secunde ... 7 = octaaf). */
 const NAAM = ['', 'secunde', 'terts', 'kwart', 'kwint', 'sext', 'septiem', 'octaaf'];
 
+export const vak = 'interval';   // naam in het geheugen voor slim herhalen
 export const eenheid = 'interval';
 export const hint = 'Geheugensteun: lijn → lijn of ruimte → ruimte is oneven (3, 5, 7). Lijn → ruimte is even (2, 4, 6, 8).';
 
 /* Een rij van n vragen. Een vraag = { c: sleutel, s1, s2: stappen, d: afstand }.
-   Beide noten liggen binnen het bereik van de notenvoorraad van het level. */
+   Beide noten liggen binnen het bereik van de notenvoorraad van het level.
+   Zwakke intervallen (slim herhalen) worden tot 3× zo vaak gekozen. */
+const SOORTEN = [];  // alle 14 combinaties van afstand (1..7) en richting
+for (let d = 1; d <= 7; d++) for (const op of [true, false]) SOORTEN.push({ d, op });
+
 export function maakRonde(lvl, n) {
   const pools = lvl.noten, sleutels = Object.keys(pools), out = [];
   let prev = null;
   while (out.length < n) {
     const c = kies(sleutels), p = pools[c];
     const lo = Math.min(...p), hi = Math.max(...p);
-    const d = 1 + Math.floor(Math.random() * 7);   // 1..7 stappen = secunde..octaaf
-    const op = Math.random() < .5;
+    const { d, op } = kiesGewogen(SOORTEN, o => gewicht(vak, o.d + (o.op ? 'omhoog' : 'omlaag')));
     const starts = [];
     for (let s = lo; s <= hi; s++) { const s2 = op ? s + d : s - d; if (s2 >= lo && s2 <= hi) starts.push(s); }
     if (!starts.length) continue;

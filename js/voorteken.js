@@ -4,6 +4,7 @@
 
 import { NAMES, DO, CL } from './noten.js';
 import { BASE, lines, clef, note, voorteken } from './notatie.js';
+import { gewicht, kiesGewogen } from './geheugen.js';
 
 const kies = a => a[Math.floor(Math.random() * a.length)];
 
@@ -11,6 +12,7 @@ const kies = a => a[Math.floor(Math.random() * a.length)];
 const WIT = [0, 2, 4, 5, 7, 9, 11];
 const TEKEN = { 1: '♯', '-1': '♭', 0: '' };
 
+export const vak = 'voorteken';   // naam in het geheugen voor slim herhalen
 export const eenheid = 'noot';
 export const hint = 'Kruis ♯ = de toets direct rechts (hoger). Mol ♭ = de toets direct links (lager).';
 export const ansKlas = 'piano';
@@ -18,17 +20,18 @@ export const ansKlas = 'piano';
 /* Geen E♯, B♯, F♭ en C♭: die vallen op een witte toets en zijn zeldzaam. */
 const toegestaan = (s, a) => !(a === 1 && [2, 6].includes(s % 7)) && !(a === -1 && [0, 3].includes(s % 7));
 
-/* Een rij van n vragen. Een vraag = { c: sleutel, s: stap, a: 1 / -1 / 0 }. */
+/* Een rij van n vragen. Een vraag = { c: sleutel, s: stap, a: 1 / -1 / 0 }.
+   Eerst kiezen we kruis/mol/geen (elk even vaak), dan de noot; zwakke noten tot 3× zo vaak. */
 export function maakRonde(lvl, n) {
-  const pools = lvl.noten, sleutels = Object.keys(pools), out = [];
+  const out = [];
   let prev = null;
   while (out.length < n) {
-    const c = kies(sleutels), s = kies(pools[c]), a = kies([1, -1, 0]);
-    if (!toegestaan(s, a)) continue;
-    const k = c + s + a;
-    if (k === prev) continue;  // niet twee keer dezelfde vraag achter elkaar
-    prev = k;
-    out.push({ c, s, a });
+    const a = kies([1, -1, 0]), opties = [];
+    for (const c in lvl.noten) lvl.noten[c].forEach(s => { if (toegestaan(s, a)) opties.push({ c, s, a }); });
+    const v = kiesGewogen(opties, o => gewicht(vak, groep(o)));
+    if (groep(v) === prev) continue;  // niet twee keer dezelfde vraag achter elkaar
+    prev = groep(v);
+    out.push(v);
   }
   return out;
 }

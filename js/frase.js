@@ -65,4 +65,4 @@ export function teken(v, col, stand = { j: 0, uitslag: [], names: 'abc' }) {
 }
 
 /* Alles per noot werkt zoals bij level 1–5 (de trainer geeft hier het item van antwoord j door). */
-export const { knoppen, toets, klavier, juist, uitleg, groep, label, zwak } = noot;
+export const { vak, knoppen, toets, klavier, juist, uitleg, groep, label, zwak } = noot;

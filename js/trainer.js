@@ -7,6 +7,7 @@ import * as interval from './interval.js';
 import * as frase from './frase.js';
 import * as voorteken from './voorteken.js';
 import { lees, bewaar } from './opslag.js';
+import { onthoud, isZwak } from './geheugen.js';
 import { LEVELS, EIS, level, speelbaar, standaardLevel, status, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
 const $ = id => document.getElementById(id);
@@ -77,6 +78,7 @@ function answer(k) {
   const it = q[i], n = delen(it), d = deel(it, j);
   const nu = performance.now(), dt = (nu - t0) / 1000, goedK = soort.juist(d), ok = k === goedK;
   res.push({ v: d, ok, dt });
+  onthoud(soort.vak, soort.groep(d), ok, dt);  // slim herhalen
   uitslag[j] = ok;
   j++;
   const klaar = j >= n;  // alle antwoorden van deze vraag gegeven?
@@ -185,6 +187,12 @@ function finish(volledig) {
   $('weak').textContent = weak.length
     ? weak.map(s => `${soort.zwak(s.v)}${s.miss ? ` (${s.miss}× fout)` : ''}`).join(' · ')
     : 'Geen uitschieters. Probeer volgende keer een level hoger.';
+  // slim herhalen: wat uit deze ronde vaker terugkomt (lange termijn, niet alleen deze ronde)
+  const vaker = stats.filter(s => isZwak(soort.vak, s.k))
+    .sort((a, b) => b.miss - a.miss || b.t - a.t).slice(0, 5);
+  $('vaker').textContent = vaker.length
+    ? vaker.map(s => soort.zwak(s.v)).join(' · ')
+    : 'Niets extra: alles uit deze ronde gaat goed en vlot.';
   const ds = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
   lastLine = `${ds} · trainer ${setLabel()} · ${good}/${res.length} (${pct}%) · gem. ${fmt(avg)}`;
   let h = lees('pt.hist', []);
