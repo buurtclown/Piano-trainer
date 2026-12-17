@@ -13,21 +13,26 @@
 <div class="wrap">
 <header id="kop">
 <h1>Notenlezen</h1>
-<p class="muted">Vijf minuten per sessie. Zoek de noot op de piano, speel hem, tik dan de naam.</p>
 <nav class="tabs"><a href="#trainer" id="t-trainer">Trainer</a><a href="#week-1" id="t-week">Week 1–2</a></nav>
 </header>
 
 <section id="v-trainer">
 <div id="setup">
- <div class="set">
-  <div class="levels" id="levels" role="group" aria-label="Level"></div>
-  <div class="row"><span>Aantal</span><div class="seg" data-k="n"><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div></div>
-  <div class="row"><span>Antwoord</span><div class="seg" data-k="mode"><button data-v="tik">Tikken</button><button data-v="mic">🎤 Piano spelen</button></div></div>
-  <div class="row"><span>Namen</span><div class="seg" data-k="names"><button data-v="abc">C D E</button><button data-v="do">do re mi</button></div></div>
+ <div class="ladder" id="levels" role="group" aria-label="Kies een level"></div>
+ <div class="kies">
+  <div aria-live="polite"><h2 id="lnaam"></h2><p id="luitleg"></p><p id="leis" class="muted"></p></div>
+  <button class="go groot" id="start">Speel</button>
  </div>
- <button class="go" id="start">Start</button>
- <p class="muted" style="margin-top:12px;font-size:14px">Op een toetsenbord kun je ook typen: c d e f g a b. Tijd telt vanaf het moment dat de noot verschijnt, dus inclusief zoeken en spelen.</p>
- <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px"><button class="sec klein" id="mictestknop">🎤 Microfoon testen</button><button class="sec klein" id="allesvrij">Alle levels vrijgeven</button></p>
+ <details class="inst">
+  <summary><span id="samenvatting"></span><u>Aanpassen</u></summary>
+  <div class="set">
+   <div class="row"><span>Aantal</span><div class="seg" data-k="n"><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div></div>
+   <div class="row"><span>Antwoord</span><div class="seg" data-k="mode"><button data-v="tik">Tikken</button><button data-v="mic">Piano spelen</button></div></div>
+   <div class="row"><span>Namen</span><div class="seg" data-k="names"><button data-v="abc">C D E</button><button data-v="do">do re mi</button></div></div>
+   <div class="row"><span>Meer</span><div class="seg"><button id="mictestknop">Microfoon testen</button><button id="allesvrij">Alle levels vrijgeven</button></div></div>
+  </div>
+  <p class="muted">Op een toetsenbord kun je ook typen: c d e f g a b. De tijd loopt vanaf het moment dat de noot verschijnt, dus zoeken en spelen tellen mee.</p>
+ </details>
 </div>
 
 <div id="mictest" hidden>

@@ -6,7 +6,7 @@
    Indeling: één kolom, max 760px, knoppen groot genoeg voor een iPad op de lessenaar. */
 
 /* ---- basis ---- */
-:root{color-scheme:light;--bg:#f7f3ea;--ink:#1f1b16;--soft:#6a6153;--line:#ddd5c4;--panel:#eee7d8;--kaart:#fffdf8;--acc:#b3122e;--ok:#1f7a4d;--key:#fffdf8;--bkey:#1f1b16}
+:root{color-scheme:light;--bg:#f7f3ea;--ink:#1f1b16;--soft:#6a6153;--line:#ddd5c4;--panel:#eee7d8;--kaart:#fffdf8;--acc:#b3122e;--ok:#1f7a4d;--key:#fffdf8;--bkey:#1f1b16;--slot:#b3a993}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -21,8 +21,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mus{font-family:'Noto Music',serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---- tabbladen ---- */
-.tabs{display:flex;gap:6px;margin:14px 0 22px;border-bottom:1px solid var(--line)}
+/* ---- kop en tabbladen ---- */
+#kop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+#kop h1{font-size:28px;margin:0 0 10px}
+.tabs{display:flex;gap:6px}
 .tabs a{padding:10px 14px;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
 
@@ -37,14 +39,24 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sec{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;border-radius:10px;font-weight:600}
 .sec.klein{border-color:var(--line);color:var(--soft);font-weight:400;font-size:14px}
 
-/* ---- levels ---- */
-.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-.levels button{min-height:60px;padding:8px 14px;border:1.5px solid var(--line);background:var(--kaart);border-radius:12px;text-align:left;line-height:1.25}
-.levels button b{display:block;font-size:16px}
-.levels button small{display:block;font-size:13px;color:var(--soft)}
-.levels button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.levels button[aria-pressed=true] small{color:inherit;opacity:.8}
-.levels button:disabled{cursor:default;opacity:.5}
+/* ---- startscherm: levels als toonladder ---- */
+.ladder{position:relative;margin:8px 0 20px}
+.ladder svg{display:block;width:100%;height:auto}
+.ladder button{position:absolute;top:0;height:100%;min-height:44px;padding:0;border:0;background:transparent;border-radius:10px}
+.kies{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;min-height:132px}
+.kies>div{flex:1 1 320px}
+.kies h2{font-size:clamp(28px,5vw,38px);margin:0 0 4px}
+.kies p{font-size:18px;margin:2px 0}
+.kies p.muted{font-size:15px}
+.go.groot{min-height:68px;min-width:180px;font-size:22px}
+.go:disabled{background:var(--line);color:var(--soft);cursor:default}
+.inst{border-top:1px solid var(--line);margin-top:28px}
+.inst summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none;color:var(--soft)}
+.inst summary::-webkit-details-marker{display:none}
+.inst summary u{color:var(--ink);font-weight:600;text-underline-offset:4px}
+.inst summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.inst .set{margin-top:8px}
+
 .lvlmsg{background:var(--panel);border-radius:12px;padding:12px 14px;margin:8px 0 12px}
 .lvlmsg:empty{display:none}
 .lvlmsg b{display:block;font-size:18px}

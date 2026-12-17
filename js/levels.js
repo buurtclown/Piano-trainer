@@ -43,16 +43,20 @@ export function standaardLevel() {
   return 1;
 }
 
-/* Korte tekst onder de levelknop. */
-export function status(nr) {
+/* Hoe een level ervoor staat: 'slot' (nog dicht), 'open' (hier ben je nu) of 'af' (al voorbij). */
+export function stand(nr) {
   const v = voortgang();
-  if (level(nr).binnenkort) return 'Komt binnenkort';
-  if (nr > v.vrij) return '🔒 Op slot';
-  if (nr < v.vrij) return '✓ Vrijgespeeld';
-  if (v.klaar) return '✓ Uitgespeeld';
-  return v.reeks > 0
-    ? `${v.reeks} van ${EIS.rondes} rondes gehaald`
-    : `Speel ${EIS.rondes}× ≥${EIS.pct}% en ≤${String(EIS.tijd).replace('.', ',')} s`;
+  if (nr > v.vrij) return 'slot';
+  return nr < v.vrij || v.klaar ? 'af' : 'open';
+}
+
+/* Eén zin onder de naam van het gekozen level. */
+export function uitlegLevel(nr) {
+  const v = voortgang(), s = stand(nr), laatste = nr === LEVELS.length;
+  if (s === 'slot') return `Nog op slot. Speel eerst level ${v.vrij} uit.`;
+  if (s === 'af') return laatste ? 'Uitgespeeld. Alle levels zijn gehaald.' : 'Vrijgespeeld. Hier kun je altijd blijven oefenen.';
+  const nog = EIS.rondes - v.reeks;
+  return `Nog ${nog} goede ${nog === 1 ? 'ronde' : 'rondes achter elkaar'} ${laatste ? 'en je hebt alles uitgespeeld' : `tot level ${nr + 1}`}`;
 }
 
 /* Voldoet een ronde aan de eis? pct en tijd zoals ze op het scherm staan (afgerond). */

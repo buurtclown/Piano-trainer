@@ -2,6 +2,7 @@
    Wat er precies gevraagd wordt (een noot, een interval, ...) regelt de "soort" van het level. */
 
 import { tekenKlavier } from './klavier.js';
+import { lines, clef, note } from './notatie.js';
 import * as noot from './noot.js';
 import * as interval from './interval.js';
 import * as frase from './frase.js';
@@ -10,7 +11,7 @@ import { lees, bewaar } from './opslag.js';
 import { onthoud, isZwak } from './geheugen.js';
 import { startMicrofoon, stopMicrofoon, microfoonAan } from './microfoon.js';
 import { midiNaam } from './toonhoogte.js';
-import { LEVELS, EIS, level, speelbaar, standaardLevel, status, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
+import { LEVELS, EIS, level, speelbaar, standaardLevel, stand, uitlegLevel, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
 const $ = id => document.getElementById(id);
 const fmt = x => x.toFixed(1).replace('.', ',') + ' s';
@@ -42,7 +43,7 @@ const deel = (it, j) => soort.item ? soort.item(it, j) : it;
 
 /* ---- instellingen ---- */
 function drawSeg() {
-  document.querySelectorAll('.seg').forEach(g =>
+  document.querySelectorAll('.seg[data-k]').forEach(g =>
     g.querySelectorAll('button').forEach(b =>
       b.setAttribute('aria-pressed', st[g.dataset.k] === b.dataset.v)));
 }
@@ -51,11 +52,35 @@ function setLabel() {
   return `L${st.level} · ${level(st.level).naam}`;
 }
 
-/* ---- levelknoppen ---- */
+/* ---- levelkeuze: de acht levels als toonladder van C tot C ----
+   dichte noot = vrijgespeeld, open noot = nog te doen, grijs = op slot, rood = gekozen. */
 function drawLevels() {
-  $('levels').innerHTML = LEVELS.map(l =>
-    `<button data-nr="${l.nr}" aria-pressed="${st.level === l.nr}"${speelbaar(l.nr) ? '' : ' disabled'}><b>${l.nr} · ${l.naam}</b><small>${status(l.nr)}</small></button>`).join('');
+  const X = 620, BALK = 80, x = i => 122 + i * 64;
+  let svg = lines(6, 614, BALK) + clef('g', 18, BALK), knoppen = '';
+  LEVELS.forEach((l, i) => {
+    const s = stand(l.nr), gekozen = st.level === l.nr;
+    const kleur = gekozen ? 'var(--acc)' : s === 'slot' ? 'var(--slot)' : 'var(--ink)';
+    svg += note(x(i), 28 + i, s === 'af' ? 1 : 2, 'g', BALK, kleur)
+      + (gekozen ? `<circle cx="${x(i)}" cy="127" r="13" fill="var(--acc)"/>` : '')
+      + `<text x="${x(i)}" y="132.5" text-anchor="middle" font-size="15" font-weight="${gekozen ? 800 : 600}" fill="${gekozen ? '#fff' : s === 'slot' ? 'var(--soft)' : 'var(--ink)'}">${l.nr}</text>`;
+    const woord = { slot: 'op slot', open: 'mee bezig', af: 'vrijgespeeld' }[s];
+    knoppen += `<button data-nr="${l.nr}" aria-pressed="${gekozen}" aria-label="Level ${l.nr}, ${l.naam}, ${woord}" style="left:${(x(i) - 32) / X * 100}%;width:${64 / X * 100}%"></button>`;
+  });
+  $('levels').innerHTML = `<svg viewBox="0 14 ${X} 130" aria-hidden="true">${svg}</svg>${knoppen}`;
+  const s = stand(st.level);
+  $('lnaam').textContent = level(st.level).naam;
+  $('luitleg').textContent = uitlegLevel(st.level);
+  $('leis').textContent = s === 'open' ? `Goed is: minstens ${EIS.pct}% en gemiddeld hooguit ${String(EIS.tijd).replace('.', ',')} s` : '';
+  $('start').disabled = !speelbaar(st.level);
   $('allesvrij').hidden = hoogsteVrij() >= LEVELS.length;
+  tekenSamenvatting();
+}
+
+/* De instellingen in één regel, bijv. "20 noten · piano spelen · C D E". */
+function tekenSamenvatting() {
+  const piano = st.mode === 'mic' && !!SOORTEN[level(st.level).soort].midi;
+  $('samenvatting').textContent = [`${st.n} ${SOORTEN[level(st.level).soort].eenheid === 'interval' ? 'intervallen' : 'noten'}`,
+    piano ? 'piano spelen' : 'tikken', st.names === 'do' ? 'do re mi' : 'C D E'].join(' · ');
 }
 
 /* ---- ronde ---- */
@@ -277,9 +302,10 @@ export function startTrainer() {
   drawLevels();
   $('levels').addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (!b || b.disabled) return;
-    st.level = +b.dataset.nr;
+    if (!b) return;
+    st.level = +b.dataset.nr;  // een level op slot mag je bekijken, maar niet spelen
     drawLevels();
+    $('levels').querySelector(`[data-nr="${st.level}"]`).focus();
   });
   $('allesvrij').onclick = () => {
     if (!confirm('Alle levels vrijgeven? Je kunt dan zelf kiezen waar je begint.')) return;
@@ -288,9 +314,10 @@ export function startTrainer() {
   };
   document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (!b) return;
+    if (!b || !g.dataset.k) return;
     st[g.dataset.k] = b.dataset.v;
     drawSeg();
+    tekenSamenvatting();
     bewaar('pt.set', { n: st.n, names: st.names, mode: st.mode });
   }));
 
