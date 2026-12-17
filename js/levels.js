@@ -13,7 +13,7 @@ export const LEVELS = [
   { nr: 5, naam: 'Hulplijnen', soort: 'noot', noten: { g: POOL.g[3], f: POOL.f[3] } },
   { nr: 6, naam: 'Intervallen herkennen', soort: 'interval', noten: { g: POOL.g[2], f: POOL.f[2] } },
   { nr: 7, naam: 'Korte frasen (4 noten)', soort: 'frase', noten: { g: POOL.g[2], f: POOL.f[2] } },
-  { nr: 8, naam: 'Kruisen en mollen', binnenkort: true },
+  { nr: 8, naam: 'Kruisen en mollen', soort: 'voorteken', noten: { g: POOL.g[2], f: POOL.f[2] } },
 ];
 
 /* De eis om het volgende level vrij te spelen. */
@@ -21,12 +21,14 @@ export const EIS = { pct: 90, tijd: 3.5, rondes: 2 };
 
 const SLEUTEL = 'pt.levels';
 
-/* Voortgang: vrij = hoogste vrije level; reeks = geslaagde rondes achter elkaar op dat level. */
+/* Voortgang: vrij = hoogste vrije level; reeks = geslaagde rondes achter elkaar op dat level;
+   klaar = ook het laatste level is gehaald. */
 function voortgang() {
   const v = lees(SLEUTEL, null);
   return {
     vrij: v && v.vrij >= 1 ? Math.min(v.vrij, LEVELS.length) : 1,
     reeks: v && v.reeks >= 0 ? v.reeks : 0,
+    klaar: !!(v && v.klaar),
   };
 }
 
@@ -46,7 +48,8 @@ export function status(nr) {
   const v = voortgang();
   if (level(nr).binnenkort) return 'Komt binnenkort';
   if (nr > v.vrij) return '🔒 Op slot';
-  if (nr < v.vrij || nr === LEVELS.length) return '✓ Vrijgespeeld';
+  if (nr < v.vrij) return '✓ Vrijgespeeld';
+  if (v.klaar) return '✓ Uitgespeeld';
   return v.reeks > 0
     ? `${v.reeks} van ${EIS.rondes} rondes gehaald`
     : `Speel ${EIS.rondes}× ≥${EIS.pct}% en ≤${String(EIS.tijd).replace('.', ',')} s`;
@@ -58,24 +61,25 @@ export function gehaald(pct, tijd) {
 }
 
 /* Verwerk een uitgespeelde ronde. Geeft terug:
-   { gehaald, telt (true als het om je hoogste level ging), reeks, nieuwVrij (nummer of null) } */
+   { gehaald, telt (true als het om je hoogste level ging), reeks, nieuwVrij (nummer of null),
+     alles (true als je net het laatste level hebt gehaald) } */
 export function verwerkRonde(nr, pct, tijd) {
   const v = voortgang();
   const ok = gehaald(pct, tijd);
-  const telt = nr === v.vrij && nr < LEVELS.length;
-  if (!telt) return { gehaald: ok, telt, reeks: 0, nieuwVrij: null };
+  const telt = nr === v.vrij && !v.klaar;
+  if (!telt) return { gehaald: ok, telt, reeks: 0, nieuwVrij: null, alles: false };
   v.reeks = ok ? v.reeks + 1 : 0;
-  let nieuwVrij = null;
+  let nieuwVrij = null, alles = false;
   if (v.reeks >= EIS.rondes) {
-    v.vrij = nr + 1;
     v.reeks = 0;
-    nieuwVrij = v.vrij;
+    if (nr < LEVELS.length) nieuwVrij = v.vrij = nr + 1;
+    else alles = v.klaar = true;
   }
   bewaar(SLEUTEL, v);
-  return { gehaald: ok, telt, reeks: v.reeks, nieuwVrij };
+  return { gehaald: ok, telt, reeks: v.reeks, nieuwVrij, alles };
 }
 
 /* Alle levels vrijgeven (zelf vooruit springen). */
 export function alleVrijgeven() {
-  bewaar(SLEUTEL, { vrij: LEVELS.length, reeks: 0 });
+  bewaar(SLEUTEL, { vrij: LEVELS.length, reeks: 0, klaar: voortgang().klaar });
 }

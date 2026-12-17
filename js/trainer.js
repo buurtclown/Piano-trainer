@@ -5,6 +5,7 @@ import { tekenKlavier } from './klavier.js';
 import * as noot from './noot.js';
 import * as interval from './interval.js';
 import * as frase from './frase.js';
+import * as voorteken from './voorteken.js';
 import { lees, bewaar } from './opslag.js';
 import { LEVELS, EIS, level, speelbaar, standaardLevel, status, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
@@ -15,7 +16,7 @@ const fmt = x => x.toFixed(1).replace('.', ',') + ' s';
    bij openen staat altijd je hoogste vrije level klaar. */
 const st = { level: 1, n: '30', names: 'abc' };
 
-const SOORTEN = { noot, interval, frase };
+const SOORTEN = { noot, interval, frase, voorteken };
 let soort = noot;    // soort van de lopende ronde
 
 /* Stand van de lopende ronde. */
@@ -112,6 +113,7 @@ function begin() {
   const lvl = level(st.level);
   soort = SOORTEN[lvl.soort];
   q = soort.maakRonde(lvl, +st.n); qStart = q.length; i = 0; res = [];
+  $('ans').className = 'ans' + (soort.ansKlas ? ' ' + soort.ansKlas : '');
   $('ans').innerHTML = soort.knoppen(st.names);
   $('hint').textContent = soort.hint;
   $('hint').hidden = !soort.hint;
@@ -126,7 +128,8 @@ function reset() {
 
 /* Melding over het vrijspelen, bovenaan het resultaatscherm. */
 function levelMelding(volledig, pct, avg) {
-  const box = $('lvlmsg'), volgende = st.level + 1;
+  const box = $('lvlmsg'), laatste = st.level === LEVELS.length;
+  const doel = laatste ? 'om alle levels uit te spelen' : `voor level ${st.level + 1}`;
   const tijdEis = String(EIS.tijd).replace('.', ',');
   const eis = `Score ${pct}% (eis ≥${EIS.pct}%) · tijd ${fmt(avg)} (eis ≤${tijdEis} s)`;
   let kop = '', blij = false;
@@ -135,7 +138,10 @@ function levelMelding(volledig, pct, avg) {
     kop = 'Ronde gestopt: telt niet mee voor vrijspelen';
   } else {
     const r = verwerkRonde(st.level, pct, avg);
-    if (r.nieuwVrij) {
+    if (r.alles) {
+      blij = true;
+      kop = 'Alle levels uitgespeeld! Je leest noten, intervallen, frasen en kruisen/mollen vlot van blad.';
+    } else if (r.nieuwVrij) {
       blij = true;
       kop = `Level ${r.nieuwVrij} vrijgespeeld: ${level(r.nieuwVrij).naam}`;
       if (level(r.nieuwVrij).binnenkort) kop += ' (komt binnenkort)';
@@ -143,8 +149,8 @@ function levelMelding(volledig, pct, avg) {
     } else if (r.telt) {
       const nog = EIS.rondes - r.reeks;
       kop = r.gehaald
-        ? `Gehaald! Nog ${nog} ronde zo voor level ${volgende}`
-        : `Nog ${nog} rondes achter elkaar met ≥${EIS.pct}% en ≤${tijdEis} s voor level ${volgende}`;
+        ? `Gehaald! Nog ${nog} ronde zo ${doel}`
+        : `Nog ${nog} rondes achter elkaar met ≥${EIS.pct}% en ≤${tijdEis} s ${doel}`;
     } else {
       kop = r.gehaald ? 'Eis gehaald' : 'Eis nog niet gehaald';
     }

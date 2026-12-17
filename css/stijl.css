@@ -65,6 +65,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ans button small{display:block;font-size:12px;font-weight:400;color:var(--soft)}
 .ans button.ok{border-color:var(--ok);background:var(--ok);color:#fff}
 .ans button.no{border-color:var(--acc);color:var(--acc)}
+/* antwoordklavier (level 8): 7 witte en 5 zwarte toetsen */
+.ans.piano{grid-template-columns:repeat(42,minmax(0,1fr));grid-template-rows:78px 62px;gap:0;max-width:560px;margin-inline:auto}
+.ans.piano button{border-radius:0 0 10px 10px;border-color:#999;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 8px;font-size:20px;min-height:0;color:#141414;background:#fff}
+.ans.piano button small{color:#6b6b6b}
+.ans.piano button[data-zwart]{z-index:1;background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-size:15px;padding-bottom:6px;margin-top:-1px}
+.ans.piano button[data-zwart] small{color:#c8c8c8;font-size:13px}
+.ans.piano button.ok,.ans.piano button[data-zwart].ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ans.piano button.ok small{color:#fff}
+.ans.piano button.no{background:#fff;border-color:var(--acc);border-width:3px;color:var(--acc)}
+.ans.piano button[data-zwart].no{background:var(--acc);border-color:var(--acc);color:#fff}
 .hint{margin:-4px 4px 12px;font-size:14px;color:var(--soft);text-align:center}
 #kb{display:block;width:100%;height:auto}
 

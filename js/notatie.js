@@ -40,6 +40,24 @@ export function clef(c, x, base) {
     : `<text class="mus" x="${x}" y="${base - 5}" font-size="40" fill="var(--ink)">${CL.f.glyph}</text>`;
 }
 
+/* Voorteken vóór een noot: a = 1 (kruis ♯) of -1 (mol ♭). x = midden van het teken. */
+export function voorteken(x, step, a, c, base, col = 'var(--ink)') {
+  const y = yy(step, CL[c].bot, base);
+  const groot = o => `<g transform="translate(${x} ${y}) scale(1.15) translate(${-x} ${-y})">${o}</g>`;  // iets groter: leesbaar op afstand
+  if (a === 1) {
+    return groot(`<g stroke="${col}" stroke-linecap="butt">`
+      + `<line x1="${x - 2}" x2="${x - 2}" y1="${y - 10}" y2="${y + 12}" stroke-width="1.2"/>`
+      + `<line x1="${x + 2}" x2="${x + 2}" y1="${y - 12}" y2="${y + 10}" stroke-width="1.2"/>`
+      + `<line x1="${x - 5}" x2="${x + 5}" y1="${y - 2}" y2="${y - 5.5}" stroke-width="2.6"/>`
+      + `<line x1="${x - 5}" x2="${x + 5}" y1="${y + 5.5}" y2="${y + 2}" stroke-width="2.6"/></g>`);
+  }
+  if (a === -1) {
+    return groot(`<line x1="${x - 3}" x2="${x - 3}" y1="${y - 17}" y2="${y + 5}" stroke="${col}" stroke-width="1.3"/>`
+      + `<path d="M${x - 3} ${y + 5} C${x + 4} ${y + 1} ${x + 8} ${y - 5} ${x + 2} ${y - 6} C${x} ${y - 6.3} ${x - 2} ${y - 5} ${x - 3} ${y - 3} L${x - 3} ${y - 0.5} C${x - 1} ${y - 3.5} ${x + 3.5} ${y - 4} ${x + 1.5} ${y + 0.5} Z" fill="${col}"/>`);
+  }
+  return '';
+}
+
 /* Eén noot. dur = lengte in tellen (1 kwart, 2 half, 4 heel). */
 export function note(x, step, dur, c, base, col = 'var(--ink)') {
   const bot = CL[c].bot, y = yy(step, bot, base);
