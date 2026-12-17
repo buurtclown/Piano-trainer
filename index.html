@@ -59,14 +59,19 @@
 </div>
 
 <div id="done" hidden>
- <h2 id="dtitle">Klaar</h2>
+ <h2 class="uitslag" id="dtitle">Klaar</h2>
  <div class="lvlmsg" id="lvlmsg" aria-live="polite"></div>
- <div class="res"><div><b id="rp">–</b><span>goed</span></div><div><b id="rt">–</b><span id="rtl">gem. tijd per noot</span></div><div><b id="rs">–</b><span id="rsl">traagste noot</span></div></div>
- <h3>Oefen deze nog eens</h3><p id="weak" class="muted"></p>
- <h3>Komt vaker terug</h3><p id="vaker" class="muted"></p>
- <h3>Vorige sessies</h3><div class="scroll"><table><thead><tr><th>Datum</th><th>Level</th><th class="n">Goed</th><th class="n">Gem.</th></tr></thead><tbody id="hist"></tbody></table></div>
- <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="next" hidden>Start level 2</button><button class="go" id="again">Nog een ronde</button><button class="sec" id="kies">Ander level</button><button class="sec" id="copy">Kopieer voor oefenlog</button></p>
- <p class="muted" id="copied" style="font-size:14px"></p>
+ <ul class="maten" id="maten"></ul>
+ <p class="knoppen"><button class="go" id="next" hidden>Start level 2</button><button class="go" id="again">Nog een ronde</button><button class="sec" id="kies">Ander level</button></p>
+ <h3>Om te oefenen</h3>
+ <div class="oefen" id="oefen"></div>
+ <p class="muted" id="oefentekst"></p>
+ <details class="inst">
+  <summary><span>Vorige sessies</span><u>Bekijken</u></summary>
+  <div class="scroll"><table><thead><tr><th>Datum</th><th>Level</th><th class="n">Goed</th><th class="n">Gem.</th></tr></thead><tbody id="hist"></tbody></table></div>
+  <p><button class="sec klein" id="copy">Kopieer voor oefenlog</button></p>
+  <p class="muted" id="copied" aria-live="polite"></p>
+ </details>
 </div>
 </section>
 
@@ -101,7 +106,7 @@
 <p class="muted">Regel: lukt een stuk na 3 sessies nog niet op metronoom 50, dan is het arrangement te moeilijk. Ga dan een stap terug, niet harder werken.</p>
 
 <h3>Na elke sessie noteren</h3>
-<p>Datum · minuten · trainerscore en gemiddelde tijd (knop “Kopieer voor oefenlog”) · tempo van het stuk · wat lastig was. Plak het hier in de chat, dan stuur ik het plan bij.</p>
+<p>Datum · minuten · trainerscore en gemiddelde tijd (knop “Kopieer voor oefenlog”, onder Vorige sessies) · tempo van het stuk · wat lastig was. Plak het hier in de chat, dan stuur ik het plan bij.</p>
 </section>
 </div>
 

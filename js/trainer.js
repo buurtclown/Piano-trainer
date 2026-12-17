@@ -11,6 +11,7 @@ import { lees, bewaar } from './opslag.js';
 import { onthoud, isZwak } from './geheugen.js';
 import { startMicrofoon, stopMicrofoon, microfoonAan } from './microfoon.js';
 import { midiNaam } from './toonhoogte.js';
+import { oefenbalk } from './oefenbalk.js';
 import { LEVELS, EIS, level, speelbaar, standaardLevel, stand, uitlegLevel, hoogsteVrij, verwerkRonde, alleVrijgeven } from './levels.js';
 
 const $ = id => document.getElementById(id);
@@ -208,35 +209,48 @@ function reset() {
 
 /* Melding over het vrijspelen, bovenaan het resultaatscherm. */
 function levelMelding(volledig, pct, avg) {
-  const box = $('lvlmsg'), laatste = st.level === LEVELS.length;
-  const doel = laatste ? 'om alle levels uit te spelen' : `voor level ${st.level + 1}`;
-  const tijdEis = String(EIS.tijd).replace('.', ',');
-  const eis = `Score ${pct}% (eis ≥${EIS.pct}%) · tijd ${fmt(avg)} (eis ≤${tijdEis} s)`;
   let kop = '', blij = false;
   $('next').hidden = true;
   if (!volledig) {
-    kop = 'Ronde gestopt: telt niet mee voor vrijspelen';
+    kop = 'Gestopt, dus deze ronde telt niet mee voor vrijspelen.';
   } else {
     const r = verwerkRonde(st.level, pct, avg);
     if (r.alles) {
       blij = true;
-      kop = 'Alle levels uitgespeeld! Je leest noten, intervallen, frasen en kruisen/mollen vlot van blad.';
+      kop = 'Alle levels uitgespeeld! Je leest noten, intervallen, frasen en kruisen en mollen vlot van blad.';
     } else if (r.nieuwVrij) {
       blij = true;
       kop = `Level ${r.nieuwVrij} vrijgespeeld: ${level(r.nieuwVrij).naam}`;
-      if (level(r.nieuwVrij).binnenkort) kop += ' (komt binnenkort)';
-      else { $('next').hidden = false; $('next').textContent = `Start level ${r.nieuwVrij}`; }
+      if (speelbaar(r.nieuwVrij)) { $('next').hidden = false; $('next').textContent = `Start level ${r.nieuwVrij}`; }
     } else if (r.telt) {
-      const nog = EIS.rondes - r.reeks;
-      kop = r.gehaald
-        ? `Gehaald! Nog ${nog} ronde zo ${doel}`
-        : `Nog ${nog} rondes achter elkaar met ≥${EIS.pct}% en ≤${tijdEis} s ${doel}`;
+      kop = uitlegLevel(st.level);
     } else {
-      kop = r.gehaald ? 'Eis gehaald' : 'Eis nog niet gehaald';
+      kop = r.gehaald ? 'Vlot en goed. Dit level zit erin.' : 'Blijf dit level gerust nog even oefenen.';
     }
   }
-  box.className = 'lvlmsg' + (blij ? ' blij' : '');
-  box.innerHTML = `<b>${kop}</b><div class="eis">${eis}</div>`;
+  $('again').className = $('next').hidden ? 'go' : 'sec';  // maar één opvallende knop tegelijk
+  $('lvlmsg').className = 'lvlmsg' + (blij ? ' blij' : '');
+  $('lvlmsg').textContent = kop;
+  // de twee eisen, elk met een vinkje als ze gehaald zijn (zelfde afronding als de vrijspeelregel)
+  const maat = (ok, tekst, eis) => `<li class="${ok ? 'ok' : ''}"><b>${tekst}</b><span>${ok ? '✓ ' : ''}nodig: ${eis}</span></li>`;
+  $('maten').innerHTML = maat(pct >= EIS.pct, `${pct}% goed`, `${EIS.pct}%`)
+    + maat(+avg.toFixed(1) <= EIS.tijd, `${fmt(avg)} per ${soort.eenheid}`, `hooguit ${String(EIS.tijd).replace('.', ',')} s`);
+}
+
+/* Wat je kunt oefenen: fout of traag in deze ronde, of al langer zwak (slim herhalen).
+   Noten staan op een balk; intervallen blijven woorden. */
+function toonOefenen(stats, avg) {
+  const items = stats
+    .map(s => ({ ...s, lang: isZwak(soort.vak, s.k) }))
+    .filter(s => s.miss || s.t > avg * 1.4 || s.lang)
+    .sort((a, b) => b.miss - a.miss || b.t - a.t).slice(0, 6)
+    .map(s => ({ v: s.v, fout: s.miss > 0, reden: s.miss ? `${s.miss}× fout` : s.t > avg * 1.4 ? 'trager' : 'herhalen' }));
+  $('oefen').innerHTML = !items.length ? '' : soort.midi
+    ? oefenbalk(items, st.names)
+    : `<ul>${items.map(it => `<li class="${it.fout ? 'fout' : ''}"><b>${soort.label(it.v)}</b> ${it.reden}</li>`).join('')}</ul>`;
+  $('oefentekst').textContent = items.length
+    ? 'Wat je vaak fout hebt of traag leest, komt in de volgende rondes vanzelf vaker terug.'
+    : 'Geen zwakke plekken in deze ronde.';
 }
 
 /* ---- resultaat ----
@@ -254,23 +268,8 @@ function finish(volledig) {
     miss: a.filter(r => !r.ok).length,
     t: a.reduce((x, r) => x + r.dt, 0) / a.length,
   }));
-  const slow = [...stats].sort((a, b) => b.t - a.t)[0];
-  $('dtitle').textContent = pct >= 90 ? 'Sterk gedaan' : pct >= 70 ? 'Goed bezig' : 'Dit niveau kost nog moeite, en dat is prima';
-  $('rp').textContent = `${good}/${res.length}`;
-  $('rt').textContent = fmt(avg);
-  $('rtl').textContent = `gem. tijd per ${soort.eenheid}`;
-  $('rs').textContent = slow ? soort.label(slow.v) : '–';
-  $('rsl').textContent = `traagste ${soort.eenheid}`;
-  const weak = stats.filter(s => s.miss || s.t > avg * 1.4).sort((a, b) => b.miss - a.miss || b.t - a.t).slice(0, 5);
-  $('weak').textContent = weak.length
-    ? weak.map(s => `${soort.zwak(s.v)}${s.miss ? ` (${s.miss}× fout)` : ''}`).join(' · ')
-    : 'Geen uitschieters. Probeer volgende keer een level hoger.';
-  // slim herhalen: wat uit deze ronde vaker terugkomt (lange termijn, niet alleen deze ronde)
-  const vaker = stats.filter(s => isZwak(soort.vak, s.k))
-    .sort((a, b) => b.miss - a.miss || b.t - a.t).slice(0, 5);
-  $('vaker').textContent = vaker.length
-    ? vaker.map(s => soort.zwak(s.v)).join(' · ')
-    : 'Niets extra: alles uit deze ronde gaat goed en vlot.';
+  $('dtitle').textContent = `${good} van ${res.length} goed`;
+  toonOefenen(stats, avg);
   const ds = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
   lastLine = `${ds} · trainer ${setLabel()} · ${good}/${res.length} (${pct}%) · gem. ${fmt(avg)}`;
   let h = lees('pt.hist', []);
