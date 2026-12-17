@@ -58,16 +58,46 @@ export function voorteken(x, step, a, c, base, col = 'var(--ink)') {
   return '';
 }
 
-/* Eén noot. dur = lengte in tellen (1 kwart, 2 half, 4 heel). */
-export function note(x, step, dur, c, base, col = 'var(--ink)') {
+/* Eén noot. dur = lengte in tellen (0.5 achtste, 1 kwart, 1.5 kwart met punt, 2 half, 3 half met punt, 4 heel).
+   steel = false: zonder steel en vlag (voor twee achtsten aan één balkje). */
+export function note(x, step, dur, c, base, col = 'var(--ink)', steel = true) {
   const bot = CL[c].bot, y = yy(step, bot, base);
   let o = ledgers(x, step, bot, col, base);
   o += head(x, y, dur, col);
-  if (dur < 4) {
+  if (dur === 1.5 || dur === 3) {  // punt: altijd in een ruimte
+    o += `<circle cx="${x + 11.5}" cy="${(step - bot) % 2 === 0 ? y - 5 : y}" r="2" fill="${col}"/>`;
+  }
+  if (dur < 4 && steel) {
     const up = step < bot + 4;
     o += up
       ? `<line x1="${x + 5.6}" x2="${x + 5.6}" y1="${y - 1}" y2="${y - 34}" stroke="${col}" stroke-width="1.3"/>`
       : `<line x1="${x - 5.6}" x2="${x - 5.6}" y1="${y + 1}" y2="${y + 34}" stroke="${col}" stroke-width="1.3"/>`;
+    if (dur === 0.5) {  // vlaggetje
+      const vx = up ? x + 5.6 : x - 5.6, vy = up ? y - 34 : y + 34, r = up ? 1 : -1;
+      o += `<path d="M${vx} ${vy} C${vx + 1} ${vy + 8 * r} ${vx + 10} ${vy + 11 * r} ${vx + 6} ${vy + 22 * r} C${vx + 7} ${vy + 14 * r} ${vx + 3} ${vy + 11 * r} ${vx} ${vy + 9 * r} Z" fill="${col}"/>`;
+    }
   }
   return o;
+}
+
+/* Twee achtste noten aan één balkje. */
+export function achtsten(x1, s1, x2, s2, c, base, col = 'var(--ink)') {
+  const bot = CL[c].bot, up = s1 + s2 < 2 * (bot + 4), r = up ? -1 : 1;
+  const y1 = yy(s1, bot, base), y2 = yy(s2, bot, base);
+  let e1 = y1 + 33 * r, e2 = y2 + 33 * r;              // uiteinden van de stelen
+  const ver = up ? Math.min(e1, e2) : Math.max(e1, e2);  // het balkje loopt hooguit licht schuin
+  if (Math.abs(e1 - e2) > 6) { if (e1 === ver) e2 = ver - 6 * r; else e1 = ver - 6 * r; }
+  const a = x1 - 5.6 * r, b = x2 - 5.6 * r;
+  return note(x1, s1, 0.5, c, base, col, false) + note(x2, s2, 0.5, c, base, col, false)
+    + `<line x1="${a}" x2="${a}" y1="${y1 + r}" y2="${e1}" stroke="${col}" stroke-width="1.3"/>`
+    + `<line x1="${b}" x2="${b}" y1="${y2 + r}" y2="${e2}" stroke="${col}" stroke-width="1.3"/>`
+    + `<path d="M${a - .6} ${e1} L${b + .6} ${e2} L${b + .6} ${e2 - 5 * r} L${a - .6} ${e1 - 5 * r} Z" fill="${col}"/>`;
+}
+
+/* Rust. dur: 0.5, 1, 2 of 4 tellen. */
+export function rust(x, dur, base, col = 'var(--ink)') {
+  if (dur === 4) return `<rect x="${x - 7}" y="${base - 30}" width="14" height="5" fill="${col}"/>`;  // hangt aan de vierde lijn
+  if (dur === 2) return `<rect x="${x - 7}" y="${base - 25}" width="14" height="5" fill="${col}"/>`;  // ligt op de middelste lijn
+  if (dur === 1) return `<path d="M${x - 3} ${base - 35} L${x + 4} ${base - 26} C${x} ${base - 22} ${x} ${base - 20} ${x + 5} ${base - 13} C${x - 1} ${base - 16} ${x - 4} ${base - 12} ${x + 1} ${base - 6} C${x - 9} ${base - 10} ${x - 6} ${base - 18} ${x} ${base - 16} L${x - 5} ${base - 23} C${x - 1} ${base - 27} ${x} ${base - 30} ${x - 3} ${base - 35} Z" fill="${col}"/>`;
+  return `<circle cx="${x - 3}" cy="${base - 25}" r="2.6" fill="${col}"/><path d="M${x - 4} ${base - 23} Q${x + 2} ${base - 21} ${x + 5} ${base - 27} L${x} ${base - 9}" fill="none" stroke="${col}" stroke-width="1.5"/>`;
 }

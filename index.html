@@ -13,7 +13,7 @@
 <div class="wrap">
 <header id="kop">
 <h1>Notenlezen</h1>
-<nav class="tabs"><a href="#trainer" id="t-trainer">Trainer</a><a href="#week-1" id="t-week">Week 1–2</a></nav>
+<nav class="tabs"><a href="#trainer" id="t-trainer">Trainer</a><a href="#week" id="t-week">Weekoefeningen</a></nav>
 </header>
 
 <section id="v-trainer">
@@ -76,37 +76,9 @@
 </section>
 
 <section id="v-week" hidden>
-<h2 style="margin-top:0">Week 1–2: weer op gang komen</h2>
-<p>Vier sessies van 20 minuten. Elke sessie: <b>5 min trainer</b>, <b>5 min van blad</b>, <b>10 min stuk</b>. Zet de metronoom van je PX-860 op <b>60</b>.</p>
-
-<h3>De ankernoten</h3>
-<p>Lees niet elke noot los. Onthoud deze vaste punten en lees van daaruit in stappen (lijn → ruimte) en sprongen (lijn → lijn).</p>
-<div class="card ex"><div class="scroll"><svg class="w" id="anchors"></svg></div></div>
-
-<h3>Van blad: zo doe je het</h3>
-<ol class="plan">
-<li>Kijk 10 seconden: welke sleutel, waar staat je duim, wat is de hoogste en laagste noot?</li>
-<li>Tel één maat voor met de metronoom.</li>
-<li>Speel één keer door <b>zonder te stoppen</b>, ook bij fouten. Doorgaan is de vaardigheid.</li>
-<li>Pas daarna mag een tweede keer, netter.</li>
-</ol>
-<div id="exs"></div>
-<p class="tag">Oefeningen 1 tot en met 5 zijn voor deze pagina geschreven; oefening 6 is het traditionele kinderliedje <i>Mary Had a Little Lamb</i>.</p>
-
-<h3>Het schema</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Sessie</th><th>Trainer (5 min)</th><th>Van blad (5 min)</th><th>Stuk (10 min)</th></tr></thead><tbody>
-<tr><td>1</td><td>Level 1 · ankernoten viool</td><td>Oefening 1 en 2</td><td>Rechterhand alleen, maten 1–4</td></tr>
-<tr><td>2</td><td>Level 2 · ankernoten bas</td><td>Oefening 3 en 4</td><td>Linkerhand alleen, maten 1–4</td></tr>
-<tr><td>3</td><td>Level 3 · ankernoten beide</td><td>Oefening 5, daarna 1 opnieuw</td><td>Maten 1–4 samen, metronoom 50</td></tr>
-<tr><td>4</td><td>Level 4 · in de balk</td><td>Oefening 6</td><td>Maten 5–8: eerst handen apart</td></tr>
-</tbody></table></div>
-
-<h3>Het stuk: <i>Sadness and Sorrow</i> (Naruto)</h3>
-<p>Traag, herhalend, en een melodie die je kent: een goede eerste. Bladmuziek kan ik niet leveren, die is auteursrechtelijk beschermd. Koop een arrangement met <b>easy piano</b> of <b>beginner</b> in de titel, bijvoorbeeld bij <a href="https://www.musicnotes.com/search/go?w=sadness%20and%20sorrow">Musicnotes</a>. Twijfel je over de moeilijkheid, stuur me dan een foto van de eerste pagina.</p>
-<p class="muted">Regel: lukt een stuk na 3 sessies nog niet op metronoom 50, dan is het arrangement te moeilijk. Ga dan een stap terug, niet harder werken.</p>
-
-<h3>Na elke sessie noteren</h3>
-<p>Datum · minuten · trainerscore en gemiddelde tijd (knop “Kopieer voor oefenlog”, onder Vorige sessies) · tempo van het stuk · wat lastig was. Plak het hier in de chat, dan stuur ik het plan bij.</p>
+<div class="weekkop"><label for="weekkeuze">Kies je week</label><select id="weekkeuze"></select><span class="muted" id="weekstand"></span></div>
+<p class="weekmelding" id="weekmelding" role="status" hidden></p>
+<div id="weekinhoud"></div>
 </section>
 </div>
 

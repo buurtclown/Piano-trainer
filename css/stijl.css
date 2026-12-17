@@ -129,6 +129,23 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .ex svg.w{min-width:520px;width:100%}
 ol.plan{padding-left:20px}
 ol.plan li{margin:8px 0}
+.ex svg.w+svg.w{margin-top:14px}
+.vb{display:block;width:100%;height:auto;margin:12px 0}
+.weekkop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.weekkop label{color:var(--soft)}
+.weekkop select{flex:1 1 320px;min-height:56px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:12px;background:var(--kaart);color:var(--ink);font:inherit;font-size:18px;font-weight:600}
+.weekkop select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.weekmelding{background:var(--ok);color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:14px 18px;margin:16px 0 0}
+#weektitel:focus{outline:none}
+.doel{font-size:19px}
+.schema{font-size:16px;margin-top:10px}
+.schema td,.schema th{padding:10px 12px 10px 0;vertical-align:top}
+.trainerknop{margin:12px 0 0}
+.zo{margin:12px 0 0}
+.weekslot{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.weekslot .go{margin-top:8px}
+.weekslot .knoppen .go{margin-top:0}
+.weekaf{color:var(--ok);font-weight:800;font-size:20px}
 .tag{display:inline-block;font-size:13px;color:var(--soft)}
 
 /* microfoontest */

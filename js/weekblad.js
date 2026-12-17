@@ -1,71 +1,128 @@
-/* Het weekblad: de ankernoten en de zes van-blad-oefeningen. */
+/* De tab Weekoefeningen: week kiezen, de week tekenen en bijhouden welke weken af zijn.
+   De teksten en oefeningen zelf staan in weken.js. */
 
-import { lines, clef, note } from './notatie.js';
+import { WEKEN, STRAKS } from './weken.js';
+import { tekenOefening, tekenVoorbeeld } from './blad.js';
+import { level, speelbaar, standaardLevel } from './levels.js';
+import { kiesLevel } from './trainer.js';
+import { lees, bewaar } from './opslag.js';
 
 const $ = id => document.getElementById(id);
+const SLEUTEL = 'pt.weken';  // lijst met nummers van afgeronde weken
+let nu = 1;                  // de week die in beeld is
+let melding = '';            // eenmalige zin na het afronden
 
-/* Oefeningen. n / rh / lh = rij van [stap, lengte in tellen]; f = vingerzetting eerste noot. */
-const EX = [
-  { t: 'Oefening 1 · rechterhand, stappen', sub: 'Duim (1) op midden-C.', c: 'g', f: 1, n: [[28, 1], [29, 1], [30, 1], [31, 1], [32, 2], [30, 2], [31, 1], [30, 1], [29, 1], [30, 1], [28, 4]] },
-  { t: 'Oefening 2 · rechterhand, sprongen', sub: 'Zelfde positie. Lijn → lijn is een sprong.', c: 'g', f: 1, n: [[28, 1], [30, 1], [32, 1], [30, 1], [28, 2], [29, 2], [30, 1], [32, 1], [31, 1], [29, 1], [28, 4]] },
-  { t: 'Oefening 3 · linkerhand, stappen', sub: 'Pink (5) op C3: de tweede ruimte van onderen in de bassleutel.', c: 'f', f: 5, n: [[21, 1], [22, 1], [23, 1], [24, 1], [25, 2], [24, 2], [23, 1], [22, 1], [21, 1], [22, 1], [21, 4]] },
-  { t: 'Oefening 4 · linkerhand, sprongen', sub: 'Zelfde positie, pink op C3.', c: 'f', f: 5, n: [[21, 1], [23, 1], [25, 1], [23, 1], [24, 2], [22, 2], [23, 1], [21, 1], [22, 1], [25, 1], [21, 4]] },
-  { t: 'Oefening 5 · rechterhand, nieuwe positie', sub: 'Duim (1) op G, de tweede lijn. Ankernoot!', c: 'g', f: 1, n: [[32, 1], [33, 1], [34, 1], [35, 1], [36, 2], [34, 2], [35, 1], [33, 1], [34, 1], [33, 1], [32, 4]] },
-  { t: 'Oefening 6 · handen samen', sub: 'Rechts duim op C, links pink op C3, de G links met je duim. Eerst handen apart.', gs: 1,
-    rh: [[30, 1], [29, 1], [28, 1], [29, 1], [30, 1], [30, 1], [30, 2], [29, 1], [29, 1], [30, 1], [29, 1], [28, 4]],
-    lh: [[21, 4], [21, 4], [25, 4], [21, 4]], f: 3 },
-];
+function afgerond() {
+  const a = lees(SLEUTEL, []);
+  return Array.isArray(a) ? a : [];
+}
+const isAf = nr => afgerond().includes(nr);
 
-/* Tekent één oefening als SVG (gs = twee balken, handen samen). */
-function piece(ex) {
-  const BW = 34, X0 = 74, beats = ex.gs ? 16 : ex.n.reduce((a, x) => a + x[1], 0), W = X0 + beats * BW + 8;
-  const staves = ex.gs ? [['g', ex.rh, 85], ['f', ex.lh, 195]] : [[ex.c, ex.n, 85]], H = ex.gs ? 240 : 125;
-  let o = '';
-  staves.forEach(([c, ns, base]) => {
-    o += lines(6, W - 4, base) + clef(c, 10, base);
-    o += `<text x="52" y="${base - 21}" font-size="19" font-weight="800" text-anchor="middle" fill="var(--ink)">4</text><text x="52" y="${base - 1}" font-size="19" font-weight="800" text-anchor="middle" fill="var(--ink)">4</text>`;
-    let b = 0;
-    ns.forEach(([s, d], k) => {
-      const x = X0 + b * BW + 12;
-      o += note(x, s, d, c, base);
-      const fg = ex.gs ? (c === 'g' ? 3 : 5) : ex.f;
-      if (k === 0) {
-        const up = c === 'g';
-        o += `<text x="${x}" y="${up ? base - 48 : base + 26}" font-size="12" text-anchor="middle" fill="var(--acc)" font-weight="800">${fg}</text>`;
-      }
-      b += d;
-    });
-    for (let m = 4; m < beats; m += 4) {
-      const x = X0 + m * BW - 4;
-      o += `<line x1="${x}" x2="${x}" y1="${base - 40}" y2="${base}" stroke="var(--ink)"/>`;
+/* De eerste week die nog niet af is (of de laatste als alles af is). */
+const huidige = () => (WEKEN.find(w => !isAf(w.nr)) || WEKEN[WEKEN.length - 1]).nr;
+
+function tekenKeuze() {
+  $('weekkeuze').innerHTML = WEKEN.map(w => `<option value="${w.nr}">Week ${w.nr} · ${w.thema}${isAf(w.nr) ? ' ✓' : ''}</option>`).join('')
+    + `<optgroup label="Komt binnenkort">${STRAKS.map(w => `<option disabled>Week ${w.nr} · ${w.thema}</option>`).join('')}</optgroup>`;
+  $('weekkeuze').value = nu;
+  $('weekstand').textContent = `${afgerond().length} van ${WEKEN.length + STRAKS.length} weken afgerond`;
+}
+
+/* Knop die een level klaarzet; op slot = je hoogste vrije level. */
+function levelKnop(nr) {
+  if (speelbaar(nr)) return `<button class="sec" data-level="${nr}">Naar level ${nr} · ${level(nr).naam}</button>`;
+  const h = standaardLevel();
+  return `<p class="muted">Level ${nr} zit nog op slot. Speel eerst level ${h} uit, of kies in de trainer bij Aanpassen voor "Alle levels vrijgeven".</p>`
+    + `<button class="sec" data-level="${h}">Naar level ${h} · ${level(h).naam}</button>`;
+}
+
+function slot(w) {
+  const volgende = w.nr < WEKEN.length;
+  if (!isAf(w.nr)) return `<p>Lukken de oefeningen rustig en zonder te stoppen? Dan is deze week klaar. Een week mag gerust langer duren.</p>
+    <button class="go" data-af>Week succesvol afgerond</button>`;
+  return `<p class="weekaf">✓ Week ${w.nr} is afgerond</p>
+    ${volgende ? '' : `<p>Dit is voorlopig de laatste week. Week ${w.nr + 1} t/m ${WEKEN.length + STRAKS.length} komen binnenkort.</p>`}
+    <p class="knoppen">${volgende ? `<button class="go" data-week="${w.nr + 1}">Naar week ${w.nr + 1}</button>` : ''}<button class="sec" data-terug>Vinkje weghalen</button></p>`;
+}
+
+function teken() {
+  const w = WEKEN[nu - 1];
+  tekenKeuze();
+  $('weekmelding').textContent = melding;
+  $('weekmelding').hidden = !melding;
+  melding = '';
+  $('weekinhoud').innerHTML = `
+<h2 id="weektitel" tabindex="-1">Week ${w.nr}: ${w.thema}</h2>
+<p class="doel">${w.doel}</p>
+
+<h3>Schema</h3>
+<p>Twee sessies van 15 tot 20 minuten. Lees voor de eerste sessie de theorie.</p>
+<table class="schema"><thead><tr><th>Sessie</th><th>Trainer (5 min)</th><th>Van blad (10 min)</th></tr></thead><tbody>
+${w.sessies.map(([a, b], i) => `<tr><td>${i + 1}</td><td>${a}</td><td>${b}</td></tr>`).join('')}
+</tbody></table>
+
+<h3>Theorie</h3>
+${w.theorie.map(t => `<p>${t}</p>`).join('')}
+${w.voorbeelden.map(tekenVoorbeeld).join('')}
+
+<h3>Trainer</h3>
+<p>${w.trainer.let}</p>
+<div class="knoppen trainerknop">${w.trainer.levels.every(speelbaar) ? w.trainer.levels.map(levelKnop).join('') : levelKnop(w.trainer.levels.find(n => !speelbaar(n)))}</div>
+
+<h3>Van blad spelen</h3>
+<p>Zet de metronoom op <b>${w.tempo}</b>. Te snel? Dan mag hij gerust lager.</p>
+<details class="inst zo"><summary><span>Zo speel je een oefening van blad</span><u>Bekijken</u></summary>
+<ol class="plan">
+<li>Kijk 10 seconden: welke sleutel, waar staat je duim of pink, wat is de hoogste en laagste noot?</li>
+<li>Tel één maat voor met de metronoom.</li>
+<li>Speel één keer door <b>zonder te stoppen</b>, ook bij fouten. Doorgaan is de vaardigheid.</li>
+<li>Pas daarna mag een tweede keer, netter.</li>
+</ol>
+<p class="muted">De rode cijfers zijn vingers: 1 is je duim, 5 je pink, in beide handen.</p></details>
+${w.oef.map((ex, i) => {
+    const naam = `Oefening ${i + 1} · ${ex.t}`;
+    return `<div class="card ex"><b>${naam}</b><p class="muted">${ex.sub}</p><div class="scroll">${tekenOefening(ex, naam)}</div></div>`;
+  }).join('')}
+
+<div class="weekslot">${slot(w)}</div>`;
+}
+
+/* Naar een andere week, bovenaan beginnen. */
+function naar(nr) {
+  if (location.hash === `#week-${nr}`) toonWeek();
+  else location.hash = `#week-${nr}`;  // app.js roept daarna toonWeek aan
+}
+
+/* Toon de week uit het adres (#week-5), of anders de week waar je gebleven bent. */
+export function toonWeek() {
+  const m = /^#week-(\d+)$/.exec(location.hash), nr = m ? +m[1] : 0;
+  nu = nr >= 1 && nr <= WEKEN.length ? nr : huidige();
+  teken();
+  scrollTo(0, 0);
+}
+
+export function startWeekblad() {
+  $('weekkeuze').onchange = e => naar(+e.target.value);
+  $('weekinhoud').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.level) {
+      kiesLevel(+b.dataset.level);
+      location.hash = '#trainer';
+    } else if (b.dataset.week) {
+      naar(+b.dataset.week);
+    } else if ('terug' in b.dataset) {
+      bewaar(SLEUTEL, afgerond().filter(n => n !== nu));
+      teken();
+      $('weekinhoud').querySelector('[data-af]').focus();
+    } else if ('af' in b.dataset) {
+      bewaar(SLEUTEL, [...afgerond(), nu].sort((a, c) => a - c));
+      if (nu < WEKEN.length) {
+        melding = `✓ Week ${nu} afgerond. Goed gedaan! Hier is week ${nu + 1}.`;
+        naar(nu + 1);
+        // even wachten tot de nieuwe week er staat, dan de titel laten voorlezen
+        setTimeout(() => $('weektitel').focus({ preventScroll: true }), 50);
+      } else teken();
     }
-    o += `<line x1="${W - 9}" x2="${W - 9}" y1="${base - 40}" y2="${base}" stroke="var(--ink)"/><line x1="${W - 5}" x2="${W - 5}" y1="${base - 40}" y2="${base}" stroke="var(--ink)" stroke-width="3"/>`;
   });
-  if (ex.gs) o += `<line x1="6" x2="6" y1="45" y2="195" stroke="var(--ink)"/>`;
-  return `<svg class="w" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ex.t}">${o}</svg>`;
-}
-
-/* Het plaatje met de ankernoten in beide sleutels. */
-function anchors() {
-  const g = [[28, 'midden-C'], [32, 'G'], [35, 'C'], [38, 'F'], [39, 'G']];
-  const f = [[17, 'F'], [18, 'G'], [21, 'C'], [24, 'F'], [28, 'midden-C']];
-  const W = 620;
-  let o = '';
-  [['g', g, 85, 10], ['f', f, 85, 320]].forEach(([c, ns, base, x0]) => {
-    o += lines(x0, x0 + 290, base) + clef(c, x0 + 4, base);
-    ns.forEach(([s, lab], k) => {
-      const x = x0 + 80 + k * 46;
-      o += note(x, s, 4, c, base, 'var(--acc)');
-      o += `<text x="${x}" y="125" font-size="12" text-anchor="middle" fill="var(--ink)">${lab}</text>`;
-    });
-  });
-  const sv = $('anchors');
-  sv.setAttribute('viewBox', `0 0 ${W} 135`);
-  sv.innerHTML = o;
-}
-
-export function tekenWeekblad() {
-  $('exs').innerHTML = EX.map(ex =>
-    `<div class="card ex"><b>${ex.t}</b><p class="muted" style="font-size:14px">${ex.sub}</p><div class="scroll">${piece(ex)}</div></div>`).join('');
-  anchors();
 }

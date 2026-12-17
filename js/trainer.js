@@ -290,6 +290,12 @@ function kopieer() {
   }
 }
 
+/* Een level klaarzetten vanuit de weekoefeningen. */
+export function kiesLevel(nr) {
+  st.level = nr;
+  reset();
+}
+
 /* ---- opstarten: knoppen en toetsen koppelen ---- */
 export function startTrainer() {
   const bewaard = lees('pt.set', {}) || {};
