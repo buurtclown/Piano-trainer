@@ -23,7 +23,19 @@
  </div>
  <button class="go" id="start">Start</button>
  <p class="muted" style="margin-top:12px;font-size:14px">Op een toetsenbord kun je ook typen: c d e f g a b. Tijd telt vanaf het moment dat de noot verschijnt, dus inclusief zoeken en spelen.</p>
- <p style="margin-top:20px"><button class="sec klein" id="allesvrij">Alle levels vrijgeven</button></p>
+ <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px"><button class="sec klein" id="mictestknop">🎤 Microfoon testen</button><button class="sec klein" id="allesvrij">Alle levels vrijgeven</button></p>
+</div>
+
+<div id="mictest" hidden>
+ <div class="stage mic">
+  <p id="mstatus" class="muted"></p>
+  <div class="meter" aria-hidden="true"><i id="mmeter"></i></div>
+  <div class="mlive"><span class="muted">Ik hoor nu</span><b id="mlive">…</b><small id="mcent" class="muted"></small></div>
+  <h3>Herkende aanslagen</h3>
+  <p id="mlijst" class="mlijst">–</p>
+  <p class="muted" style="font-size:14px">Tip: speel een paar keer dezelfde noot, dan een toonladder, dan wat lage basnoten. Komt een noot niet of verkeerd door, onthoud dan welke, dan kan ik de herkenning bijstellen.</p>
+ </div>
+ <p style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="mklaar">Klaar</button><button class="sec" id="mwis">Lijst wissen</button></p>
 </div>
 
 <div id="run" hidden>

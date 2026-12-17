@@ -2,6 +2,7 @@
 
 import { startTrainer } from './trainer.js';
 import { tekenWeekblad } from './weekblad.js';
+import { startMicTest } from './mictest.js';
 
 const $ = id => document.getElementById(id);
 
@@ -16,6 +17,7 @@ function route() {
 }
 
 startTrainer();
+startMicTest();
 tekenWeekblad();
 addEventListener('hashchange', route);
 route();
