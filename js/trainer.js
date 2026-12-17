@@ -31,6 +31,9 @@ let uitslag = [];    // goed/fout per antwoord binnen de huidige vraag
 let t0 = 0;          // moment waarop de huidige vraag verscheen (of het vorige antwoord gegeven werd)
 let res = [];        // antwoorden tot nu toe
 let locked = false;  // true tussen antwoord en volgende vraag
+let lieverTik = false;  // bij piano spelen: toch de antwoordknoppen tonen
+let micStuk = false;   // microfoon lukte niet: dan komen de knoppen vanzelf terug
+let micBezig = false;  // microfoon wordt aangezet (wachten op toestemming)
 let lastLine = '';   // regel voor "Kopieer voor oefenlog"
 
 /* Hoeveel antwoorden een vraag heeft, en het deel dat bij antwoord j hoort. */
@@ -71,6 +74,7 @@ function show() {
   $('fb').textContent = '';
   $('fb').className = 'fb';
   document.querySelectorAll('#ans button').forEach(b => b.className = '');
+  $('kb').classList.remove('toon');
   tekenKlavier($('kb'), null);
   t0 = performance.now();
 }
@@ -101,10 +105,11 @@ function answer(k, fout = '') {
     right.className = 'ok';
     $('fb').textContent = fout || soort.uitleg(d, st.names);
     $('fb').className = 'fb no';
-    tekenKlavier($('kb'), soort.klavier(d), 'var(--acc)');
+    tekenKlavier($('kb'), soort.klavier(d), 'var(--ok)');  // de juiste toets
   }
-  // bij één antwoord per vraag wordt de hele balk groen; bij een frase kleurt elke noot apart
-  tekenBalk(it, n === 1 && ok ? 'var(--ok)' : undefined);
+  $('kb').classList.toggle('toon', !ok);  // het kleine klavier helpt alleen na een fout
+  // bij één antwoord per vraag kleurt de noot groen of rood; bij een frase kleurt elke noot apart
+  tekenBalk(it, n === 1 ? (ok ? 'var(--ok)' : 'var(--acc)') : undefined);
   if (!klaar) return;
 
   const allesGoed = uitslag.every(Boolean);
@@ -116,6 +121,14 @@ function answer(k, fout = '') {
 
 /* ---- piano spelen (microfoon) ---- */
 const micKan = () => st.mode === 'mic' && !!soort.midi;  // level 6 (intervallen) blijft tikken
+
+/* Speel je op de piano, dan zijn de antwoordknoppen weg, tenzij je liever tikt of de microfoon niet werkt. */
+function toonKnoppen() {
+  const piano = micKan() && !micStuk;
+  $('ans').hidden = piano && !lieverTik;
+  $('tikken').hidden = !piano;
+  $('tikken').textContent = lieverTik ? 'Knoppen verbergen' : 'Liever tikken';
+}
 
 /* De microfoon hoorde een nieuwe aanslag. */
 function gehoord(noot) {
@@ -137,7 +150,11 @@ async function micStart() {
   if (!soort.midi) { $('lhoor').textContent = 'Bij intervallen tik je het antwoord'; return; }
   if (microfoonAan()) { $('lhoor').textContent = 'Luistert… speel de noot'; return; }
   $('lhoor').textContent = 'Microfoon aanzetten…';
+  micBezig = true;
   const fout = await startMicrofoon(gehoord, ({ live }) => $('lamp').classList.toggle('aan', !!live));
+  micBezig = false;
+  micStuk = !!fout;
+  toonKnoppen();
   $('lhoor').textContent = fout ? fout + ' Tikken werkt gewoon.' : 'Luistert… speel de noot';
 }
 
@@ -151,12 +168,15 @@ function begin() {
   $('hint').textContent = soort.hint;
   $('hint').hidden = !soort.hint;
   $('setup').hidden = true; $('done').hidden = true; $('run').hidden = false;
+  micStuk = false;
+  toonKnoppen();
   show();
   micStart();  // direct na de tik op Start: de iPad staat de microfoon alleen zo toe
 }
 
 function reset() {
   stopMicrofoon();
+  lieverTik = false;
   drawLevels();
   $('run').hidden = true; $('done').hidden = true; $('setup').hidden = false;
 }
@@ -281,11 +301,18 @@ export function startTrainer() {
   });
   setInterval(() => {
     if (!locked && !$('run').hidden) $('clk').textContent = fmt((performance.now() - t0) / 1000);
+    // microfoon onderweg weggevallen (bijv. iPad vergrendeld): knoppen terug
+    if (!$('run').hidden && micKan() && !micBezig && !micStuk && !microfoonAan()) {
+      micStuk = true;
+      toonKnoppen();
+      $('lhoor').textContent = 'De microfoon is gestopt. Tikken werkt gewoon.';
+    }
   }, 100);
 
   $('start').onclick = $('again').onclick = begin;
   $('next').onclick = () => { st.level++; begin(); };
   $('kies').onclick = reset;
   $('stop').onclick = () => { res.length ? finish(false) : reset(); };
+  $('tikken').onclick = () => { lieverTik = !lieverTik; toonKnoppen(); };
   $('copy').onclick = kopieer;
 }

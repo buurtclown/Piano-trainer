@@ -96,6 +96,7 @@ export async function startMicrofoon(bijNoot, bijFrame = () => {}) {
   }
   if (ctx !== mijn) { s.getTracks().forEach(tr => tr.stop()); return null; }  // intussen al gestopt
   stroom = s;
+  s.getTracks().forEach(tr => { tr.onended = () => { if (stroom === s) stopMicrofoon(); }; });
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   const bron = ctx.createMediaStreamSource(stroom);
   const an = ctx.createAnalyser();

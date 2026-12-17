@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ea">
 <title>Notenlezen piano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Music&display=swap" rel="stylesheet">
@@ -10,9 +11,11 @@
 </head>
 <body>
 <div class="wrap">
+<header id="kop">
 <h1>Notenlezen</h1>
 <p class="muted">Vijf minuten per sessie. Zoek de noot op de piano, speel hem, tik dan de naam.</p>
 <nav class="tabs"><a href="#trainer" id="t-trainer">Trainer</a><a href="#week-1" id="t-week">Week 1–2</a></nav>
+</header>
 
 <section id="v-trainer">
 <div id="setup">
@@ -40,17 +43,14 @@
 </div>
 
 <div id="run" hidden>
- <div class="stage">
-  <div class="top"><span id="cnt">1 / 30</span><span id="clk">0,0 s</span></div>
-  <div class="bar"><i id="prog"></i></div>
+  <div class="top"><button class="sec klein" id="stop">Stoppen</button><div class="bar"><i id="prog"></i></div><span id="cnt">1 / 30</span><span id="clk">0,0 s</span></div>
   <svg id="staff" viewBox="0 0 220 130" role="img" aria-label="Notenbalk"></svg>
   <div class="fb" id="fb" aria-live="polite"></div>
   <p class="luister" id="luister" hidden><span class="lamp" id="lamp"></span><span id="lhoor">Luistert…</span></p>
+  <button class="sec klein tikken" id="tikken" hidden>Liever tikken</button>
   <div class="ans" id="ans"></div>
   <p class="hint" id="hint" hidden></p>
   <svg id="kb" viewBox="0 0 580 90" aria-hidden="true"></svg>
- </div>
- <p style="margin-top:10px"><button class="sec" id="stop">Stoppen</button></p>
 </div>
 
 <div id="done" hidden>
