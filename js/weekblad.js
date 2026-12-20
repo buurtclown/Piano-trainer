@@ -1,4 +1,4 @@
-/* De tab Weekoefeningen: week kiezen, de week tekenen en bijhouden welke weken af zijn.
+/* Oefenlessen (de weekoefeningen): week kiezen, de week tekenen en bijhouden welke weken af zijn.
    De teksten en oefeningen zelf staan in weken.js. */
 
 import { WEKEN, STRAKS } from './weken.js';
@@ -92,6 +92,12 @@ ${w.oef.map((ex, i) => {
 function naar(nr) {
   if (location.hash === `#week-${nr}`) toonWeek();
   else location.hash = `#week-${nr}`;  // app.js roept daarna toonWeek aan
+}
+
+/* Korte stand voor op de kaart van het welkomstscherm. */
+export function weekStand() {
+  const w = WEKEN.find(x => x.nr === huidige());
+  return { week: `Week ${w.nr} · ${w.thema}`, af: `${afgerond().length} van ${WEKEN.length + STRAKS.length} weken afgerond` };
 }
 
 /* Toon de week uit het adres (#week-5), of anders de week waar je gebleven bent. */

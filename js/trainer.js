@@ -37,6 +37,7 @@ let lieverTik = false;  // bij piano spelen: toch de antwoordknoppen tonen
 let micStuk = false;   // microfoon lukte niet: dan komen de knoppen vanzelf terug
 let micBezig = false;  // microfoon wordt aangezet (wachten op toestemming)
 let lastLine = '';   // regel voor "Kopieer voor oefenlog"
+let rondeNr = 0;     // telt op bij elke nieuwe ronde (of bij weggaan), zodat een oude wachttijd niets meer doet
 
 /* Hoeveel antwoorden een vraag heeft, en het deel dat bij antwoord j hoort. */
 const delen = it => soort.delen ? soort.delen(it) : 1;
@@ -142,7 +143,8 @@ function answer(k, fout = '') {
   // foute vraag komt een paar beurten later nog eens terug (max. ongeveer 10 extra antwoorden per ronde)
   if (!allesGoed && q.length < qStart + Math.ceil(10 / n)) q.splice(Math.min(i + 4, q.length), 0, { ...it });
   const wacht = n === 1 ? (ok ? 550 : 1600) : (allesGoed ? 900 : 1800);
-  setTimeout(() => { i++; i >= q.length ? finish(true) : show(); }, wacht);
+  const deze = rondeNr;
+  setTimeout(() => { if (deze !== rondeNr) return; i++; i >= q.length ? finish(true) : show(); }, wacht);
 }
 
 /* ---- piano spelen (microfoon) ---- */
@@ -188,6 +190,7 @@ function begin() {
   if (!speelbaar(st.level)) st.level = standaardLevel();
   const lvl = level(st.level);
   soort = SOORTEN[lvl.soort];
+  rondeNr++;
   q = soort.maakRonde(lvl, +st.n); qStart = q.length; i = 0; res = [];
   $('ans').className = 'ans' + (soort.ansKlas ? ' ' + soort.ansKlas : '');
   $('ans').innerHTML = soort.knoppen(st.names);
@@ -290,7 +293,17 @@ function kopieer() {
   }
 }
 
-/* Een level klaarzetten vanuit de weekoefeningen. */
+/* Weggaan naar het welkomstscherm: een lopende ronde stopt zonder mee te tellen, de microfoon gaat uit. */
+export function verlaatTrainer() {
+  rondeNr++;
+  $('mictest').hidden = true;
+  reset();
+}
+
+/* Korte stand voor op de kaart van het welkomstscherm. */
+export const trainerStand = () => ({ level: `Level ${st.level} · ${level(st.level).naam}`, status: uitlegLevel(st.level) });
+
+/* Een level klaarzetten vanuit de oefenlessen. */
 export function kiesLevel(nr) {
   st.level = nr;
   reset();

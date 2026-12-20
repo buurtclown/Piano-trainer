@@ -4,19 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f3ea">
-<title>Notenlezen piano</title>
+<title>Toetsvast</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Music&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/stijl.css">
 </head>
 <body>
 <div class="wrap">
-<header id="kop">
-<h1>Notenlezen</h1>
-<nav class="tabs"><a href="#trainer" id="t-trainer">Trainer</a><a href="#week" id="t-week">Weekoefeningen</a></nav>
+<header id="kop" hidden>
+<a href="#start" class="terug">← Start</a>
+<span class="kopnaam"><b>Toetsvast</b> · <span id="kopscherm"></span></span>
 </header>
 
-<section id="v-trainer">
+<section id="v-start">
+ <div class="welkom">
+  <h1>Toetsvast</h1>
+  <p class="onder">Van noot naar toets, zonder nadenken.</p>
+ </div>
+ <div class="keuzes">
+  <a class="keuze" href="#week">
+   <svg class="ico" viewBox="0 0 84 56" aria-hidden="true"><g class="l"><line x1="0" x2="84" y1="10" y2="10"/><line x1="0" x2="84" y1="19" y2="19"/><line x1="0" x2="84" y1="28" y2="28"/><line x1="0" x2="84" y1="37" y2="37"/><line x1="0" x2="84" y1="46" y2="46"/></g><ellipse cx="24" cy="41.5" rx="6" ry="4.4" transform="rotate(-20 24 41.5)"/><line class="s" x1="29.6" x2="29.6" y1="41" y2="8"/><ellipse cx="54" cy="28" rx="6" ry="4.4" transform="rotate(-20 54 28)"/><line class="s" x1="59.6" x2="59.6" y1="27.5" y2="-4"/></svg>
+   <b>Oefenlessen</b>
+   <span>Het weekplan: trainer, van blad en een stuk.</span>
+   <small><span id="stand-week"></span><i id="stand-af"></i></small>
+  </a>
+  <a class="keuze" href="#trainer">
+   <svg class="ico" viewBox="0 0 66 56" aria-hidden="true"><rect x="1" y="1" width="20" height="54" rx="3"/><rect x="23" y="1" width="20" height="54" rx="3"/><rect x="45" y="1" width="20" height="54" rx="3"/><rect x="14" y="1" width="14" height="32" rx="2" class="z"/><rect x="38" y="1" width="14" height="32" rx="2" class="z"/></svg>
+   <b>Vrij trainen</b>
+   <span>Kies zelf een level en lees noten op tempo.</span>
+   <small><span id="stand-trainer"></span><i id="stand-tr2"></i></small>
+  </a>
+ </div>
+</section>
+
+<section id="v-trainer" hidden>
 <div id="setup">
  <div class="ladder" id="levels" role="group" aria-label="Kies een level"></div>
  <div class="kies">

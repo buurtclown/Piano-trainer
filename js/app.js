@@ -1,20 +1,35 @@
-/* Startpunt: zet de onderdelen aan en regelt de tabbladen (Trainer / Weekoefeningen). */
+/* Startpunt: zet de onderdelen aan en wisselt tussen de drie schermen:
+   welkom (#start of leeg), Vrij trainen (#trainer) en Oefenlessen (#week, #week-5). */
 
-import { startTrainer } from './trainer.js';
-import { startWeekblad, toonWeek } from './weekblad.js';
+import { startTrainer, verlaatTrainer, trainerStand } from './trainer.js';
+import { startWeekblad, toonWeek, weekStand } from './weekblad.js';
 import { startMicTest } from './mictest.js';
 
 const $ = id => document.getElementById(id);
+let vorige = '';
 
 function route() {
-  const w = location.hash.startsWith('#week');
-  $('v-week').hidden = !w;
-  $('v-trainer').hidden = w;
-  $('t-week').toggleAttribute('aria-current', w);
-  $('t-trainer').toggleAttribute('aria-current', !w);
-  if (w) $('t-week').setAttribute('aria-current', 'page');
-  else $('t-trainer').setAttribute('aria-current', 'page');
-  if (w) toonWeek();
+  const h = location.hash;
+  const scherm = h.startsWith('#week') ? 'week' : h === '#trainer' ? 'trainer' : 'start';
+  if (vorige === 'trainer' && scherm !== 'trainer') verlaatTrainer();
+
+  $('v-start').hidden = scherm !== 'start';
+  $('v-trainer').hidden = scherm !== 'trainer';
+  $('v-week').hidden = scherm !== 'week';
+  $('kop').hidden = scherm === 'start';
+  $('kopscherm').textContent = scherm === 'week' ? 'Oefenlessen' : 'Vrij trainen';
+
+  if (scherm === 'start') {
+    const w = weekStand();
+    $('stand-week').textContent = w.week;
+    $('stand-af').textContent = w.af;
+    const t = trainerStand();
+    $('stand-trainer').textContent = t.level;
+    $('stand-tr2').textContent = t.status;
+  }
+  if (scherm === 'week') toonWeek();
+  if (scherm !== vorige) scrollTo(0, 0);
+  vorige = scherm;
 }
 
 startTrainer();

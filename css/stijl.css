@@ -21,12 +21,32 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mus{font-family:'Noto Music',serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---- kop en tabbladen ---- */
-#kop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-#kop h1{font-size:28px;margin:0 0 10px}
-.tabs{display:flex;gap:6px}
-.tabs a{padding:10px 14px;text-decoration:none;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+/* ---- kop: terug naar start + naam ---- */
+#kop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-bottom:24px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.terug{display:inline-flex;align-items:center;min-height:48px;padding:0 16px 0 10px;margin-left:-10px;border-radius:10px;color:var(--ink);font-weight:800;font-size:17px;text-decoration:none}
+.terug:hover{background:var(--panel)}
+.terug:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kopnaam{color:var(--soft)}
+.kopnaam b{color:var(--ink)}
+
+/* ---- welkomstscherm ---- */
+.welkom{padding:clamp(24px,7vh,72px) 0 clamp(20px,4vh,40px)}
+.welkom h1{font-size:clamp(48px,10vw,84px);letter-spacing:-.02em;margin:0}
+.welkom .onder{font-size:clamp(19px,2.6vw,24px);color:var(--soft);margin:6px 0 0}
+.keuzes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.keuze{display:flex;flex-direction:column;gap:6px;min-height:220px;padding:22px 22px 20px;border:1.5px solid var(--line);border-radius:18px;background:var(--kaart);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.keuze:hover{border-color:var(--ink)}
+.keuze:active{transform:scale(.99)}
+.keuze:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.keuze .ico{display:block;height:56px;width:auto;align-self:flex-start;margin-bottom:10px;overflow:visible}
+.ico rect{fill:var(--kaart);stroke:var(--acc);stroke-width:2}
+.ico rect.z,.ico ellipse{fill:var(--acc)}
+.ico .l line{stroke:var(--line);stroke-width:1.5}
+.ico line.s{stroke:var(--acc);stroke-width:2}
+.keuze b{font-size:28px;line-height:1.15;font-weight:800}
+.keuze span{font-size:17px;color:var(--soft)}
+.keuze small{display:flex;flex-direction:column;font-size:15px;color:var(--ink);font-weight:600;padding-top:10px;border-top:1px solid var(--line);margin-top:auto}
+.keuze small i{font-style:normal;font-weight:400;color:var(--soft)}
 
 /* ---- trainer: instellingen ---- */
 .set{display:grid;gap:12px;margin-bottom:18px}
@@ -61,7 +81,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .lvlmsg.blij{background:var(--ok);color:#fff;font-weight:800;border-radius:12px;padding:16px 18px;margin-top:12px}
 
 /* ---- trainer: oefenronde ---- */
-/* tijdens een ronde: geen titel en tabbladen, en een zo groot mogelijke notenbalk */
+/* tijdens een ronde: geen kop, en een zo groot mogelijke notenbalk */
 body:has(#v-trainer:not([hidden]) #run:not([hidden])) #kop{display:none}
 .wrap:has(#v-trainer:not([hidden]) #run:not([hidden])){max-width:1000px;padding-block:12px 16px}
 .stage{background:var(--panel);border-radius:16px;padding:14px 14px 18px}
