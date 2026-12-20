@@ -236,9 +236,169 @@ export const WEKEN = [
     ],
     sessies: [['Level 5, twee rondes', 'Oefening 1 en 2, eerst klappen'], ['Level 5, twee rondes', 'Oefening 3 en 4']],
   },
+  {
+    thema: 'Kruisen en mollen',
+    doel: 'Je ziet een kruis, mol of herstellingsteken en speelt meteen de goede toets.',
+    theorie: [
+      'Een <b>kruis ♯</b> maakt een noot een halve toon hoger: de toets direct rechts ervan, meestal een zwarte. F met een kruis heet <b>Fis</b>.',
+      'Een <b>mol ♭</b> maakt een noot een halve toon lager: de toets direct links ervan. B met een mol heet <b>Bes</b>.',
+      'Een kruis of mol geldt tot het eind van de maat, voor noten op dezelfde lijn of in dezelfde ruimte. Een <b>herstellingsteken ♮</b> haalt hem eerder weg.',
+    ],
+    voorbeelden: [{ c: 'g', ruim: true, n: 'f#4w bb4w b4w', lab: ['Fis', 'Bes', 'weer B'] }],
+    trainer: { levels: [8], let: 'Kijk eerst naar het teken vóór de noot, daarna naar de noot zelf.' },
+    tempo: 60,
+    oef: [
+      { t: 'Fis', sub: 'Rechts duim op D. Je middelvinger ligt op de zwarte toets Fis.', rh: 'd4=1 e4 f#4 g4 | a4h f#4h | g4 f#4 e4 f#4 | d4w' },
+      { t: 'Bes', sub: 'Rechts duim op F. Je ringvinger ligt op de zwarte toets Bes.', rh: 'f4=1 g4 a4 bb4 | c5h a4h | bb4 a4 g4 a4 | f4w' },
+      { t: 'Herstellingsteken', sub: 'Rechts duim op D. Let op: soms Fis, soms gewoon F.', rh: 'd4=1 f#4 e4 f4 | g4h f#4h | e4 f4 g4 f#4 | d4w' },
+      { t: 'Bes links', sub: 'Links pink op de lage F.', lh: 'f2=5 g2 a2 bb2 | c3h a2h | bb2 a2 g2 a2 | f2w' },
+    ],
+    sessies: [['Level 8, twee rondes', 'Oefening 1 en 2'], ['Level 8, twee rondes', 'Oefening 3 en 4']],
+  },
+  {
+    thema: 'Voortekening: G en F',
+    doel: 'Je kijkt vóór je begint naar de voortekening en onthoudt welke noten anders zijn.',
+    theorie: [
+      'Staat een kruis of mol direct na de sleutel, aan het begin van elke regel, dan heet dat de <b>voortekening</b>. Die geldt voor het hele stuk en voor die noot in elk octaaf.',
+      '<b>Eén kruis</b> op de lijn van de F: elke F wordt Fis. Het stuk staat dan meestal in <b>G-groot</b>.',
+      '<b>Eén mol</b> op de lijn van de B: elke B wordt Bes. Het stuk staat dan meestal in <b>F-groot</b>.',
+      'Kijk dus vóór de eerste noot naar de voortekening en zoek op de piano alvast de zwarte toets op.',
+    ],
+    voorbeelden: [
+      { c: 'g', voor: 'G', n: 'g4 a4 b4 c5 d5 e5 f#5 g5', lab: ['G', 'A', 'B', 'C', 'D', 'E', 'Fis', 'G'] },
+      { c: 'g', voor: 'F', n: 'f4 g4 a4 bb4 c5 d5 e5 f5', lab: ['F', 'G', 'A', 'Bes', 'C', 'D', 'E', 'F'] },
+    ],
+    trainer: { levels: [8], let: 'Nog een week level 8. In de trainer staat het teken bij de noot; in de oefeningen moet je het onthouden.' },
+    tempo: 60,
+    oef: [
+      { t: 'G-groot', voor: 'G', sub: 'Rechts duim op D. Elke F is Fis.', rh: 'd4=1 f#4 a4 f#4 | g4 e4 f#4h | a4 g4 f#4 e4 | d4w' },
+      { t: 'G-groot links', voor: 'G', sub: 'Links pink op D.', lh: 'd3=5 f#3 a3 f#3 | e3 g3 f#3h | e3 f#3 g3 e3 | d3w' },
+      { t: 'F-groot', voor: 'F', sub: 'Rechts duim op F. Elke B is Bes.', rh: 'f4=1 a4 c5 bb4 | a4 g4 a4h | bb4 a4 g4 bb4 | a4 g4 f4h' },
+      { t: 'F-groot, handen samen', voor: 'F', sub: 'Rechts duim op F, links pink op de lage F.', rh: 'f4h=1 a4h | bb4 a4 g4h | a4 bb4 c5 a4 | f4w', lh: 'f2w=5 | c3w | f2h a2h | f2w' },
+    ],
+    sessies: [['Level 8, twee rondes', 'Oefening 1 en 2'], ['Level 8, twee rondes', 'Oefening 3 en 4']],
+  },
+  {
+    thema: 'Mineur: A-mineur en E-mineur',
+    doel: 'Je herkent een stuk in mineur en weet waar je hand begint.',
+    theorie: [
+      'Veel van je doelstukken, zoals Una Mattina en Nuvole Bianche, staan in <b>mineur</b>. Dat klinkt donkerder dan groot.',
+      '<b>A-mineur</b> heeft geen voortekening, net als C-groot. <b>E-mineur</b> heeft één kruis, net als G-groot. De voortekening alleen zegt dus niet alles.',
+      'Kijk daarom ook naar de <b>laatste basnoot</b>: eindigt het op A of E, dan is het waarschijnlijk mineur. Een losse <b>Gis</b> (in A-mineur) of <b>Dis</b> (in E-mineur) is ook een teken.',
+    ],
+    voorbeelden: [
+      { c: 'g', n: 'a4 b4 c5 d5 e5 f5 g#5 a5', lab: ['A', 'B', 'C', 'D', 'E', 'F', 'Gis', 'A'] },
+      { c: 'g', voor: 'G', n: 'e4 f#4 g4 a4 b4 c5 d#5 e5', lab: ['E', 'Fis', 'G', 'A', 'B', 'C', 'Dis', 'E'] },
+    ],
+    trainer: { levels: [7], let: 'Lees de vier noten als één geheel: gaat het omhoog of omlaag, met stappen of sprongen?' },
+    tempo: 60,
+    oef: [
+      { t: 'A-mineur', sub: 'Rechts duim op A.', rh: 'a4=1 c5 e5 c5 | d5h b4h | c5 b4 a4 b4 | a4w' },
+      { t: 'A-mineur links', sub: 'Links pink op de lage A. Dit soort begeleiding zie je veel bij Einaudi.', lh: 'a2=5 e3 c3 e3 | a2 e3 c3 e3 | b2 e3 d3 e3 | a2w' },
+      { t: 'A-mineur, handen samen', sub: 'Rechts pink op de hoge E, links pink op de lage A.', rh: 'e5h=5 d5h | c5w | d5h c5h | b4w | c5 b4 a4 b4 | c5h e5h | d5 c5 b4 c5 | a4w', lh: 'a2w=5 | c3w | d3w | e3w | a2w | c3w | e3w | a2w' },
+      { t: 'E-mineur', voor: 'G', sub: 'Rechts duim op E, links pink op de lage E.', rh: 'e4=1 g4 b4 g4 | a4 f#4 g4h | f#4 g4 a4 f#4 | e4w', lh: 'e2w=5 | a2w | b2w | e2w' },
+    ],
+    sessies: [['Level 7, twee rondes', 'Oefening 1 en 2'], ['Level 7, twee rondes', 'Oefening 3 en 4']],
+  },
+  {
+    thema: 'Akkoorden lezen',
+    doel: 'Je leest drie noten tegelijk als één vorm, niet als drie losse noten.',
+    theorie: [
+      'Een <b>akkoord</b> is drie of meer noten tegelijk. De eenvoudigste vorm is een stapel tertsen: drie noten op <b>drie lijnen</b> of in <b>drie ruimtes</b> boven elkaar, als een sneeuwpop.',
+      'Lees dan alleen de <b>onderste noot</b> en herken de vorm: dan weet je het hele akkoord. Op C: C-E-G. Op F: F-A-C. Op G: G-B-D.',
+      'Zit er tussen twee noten een groter gat, dan is het akkoord <b>omgekeerd</b>: dezelfde drie toetsen, in een andere volgorde. Zo hoeft je hand minder te springen.',
+    ],
+    voorbeelden: [
+      { c: 'g', ruim: true, n: 'c4+e4+g4w f4+a4+c5w g4+b4+d5w', lab: ['C', 'F', 'G'] },
+      { c: 'g', ruim: true, n: 'c4+e4+g4w e4+g4+c5w g4+c5+e5w', lab: ['C', 'C omgekeerd', 'C omgekeerd'] },
+    ],
+    trainer: { levels: [6], let: 'Een akkoord is gestapelde tertsen. Let goed op het verschil tussen een terts (lijn-lijn) en een kwart.' },
+    tempo: 56,
+    oef: [
+      { t: 'Akkoorden links', sub: 'Vingers 5-3-1 voor C, 5-2-1 voor F, 5-3-1 voor G. Je hand blijft bijna op zijn plek.', lh: 'c3+e3+g3w | c3+f3+a3w | b2+d3+g3w | c3+e3+g3w' },
+      { t: 'Akkoorden rechts', sub: 'Vingers 1-3-5 voor C, 1-4-5 voor F, 1-2-5 voor G.', rh: 'c4+e4+g4h c4+f4+a4h | c4+e4+g4w | b3+d4+g4h b3+d4+g4h | c4+e4+g4w' },
+      { t: 'Melodie met akkoorden', sub: 'Rechts middelvinger op E, links dezelfde akkoorden als oefening 1.', rh: 'e4=3 d4 c4 e4 | f4h e4h | d4 e4 f4 d4 | c4w', lh: 'c3+e3+g3w | c3+f3+a3w | b2+d3+g3w | c3+e3+g3w' },
+      { t: 'Akkoorden in A-mineur', sub: 'Rechts middelvinger op C. Links: Am, Dm, E (met Gis), Am.', rh: 'c5=3 b4 a4 c5 | d5h c5h | b4 d5 b4h | a4w', lh: 'a2+c3+e3w | a2+d3+f3w | g#2+b2+e3w | a2+c3+e3w' },
+    ],
+    sessies: [['Level 6, twee rondes', 'Oefening 1 en 2'], ['Level 6, twee rondes', 'Oefening 3 en 4']],
+  },
+  {
+    thema: 'Gebroken akkoorden',
+    doel: 'Je herkent een akkoord ook als de noten na elkaar komen.',
+    theorie: [
+      'In veel pianomuziek speelt de linkerhand een akkoord niet tegelijk, maar <b>noot voor noot</b>: een gebroken akkoord. Bij Einaudi en Yiruma zie je dat bijna overal.',
+      'Kijk naar de groep noten in één maat en vraag: welk akkoord is dit? Dan hoef je alleen het patroon te lezen, niet elke noot.',
+      'Een veelgebruikt patroon is <b>grondtoon, kwint, octaaf</b>: bijvoorbeeld A-E-A. Je hand ligt dan wijd, met pink en duim een octaaf uit elkaar.',
+    ],
+    voorbeelden: [{ c: 'f', n: 'c3e g3e e3e g3e a2e e3e a3e e3e', lab: ['C', 'G', 'E', 'G', 'A', 'E', 'A', 'E'] }],
+    trainer: { levels: [6], let: 'Kwint en octaaf herkennen helpt je deze week het meest.' },
+    tempo: 60,
+    oef: [
+      { t: 'Gebroken akkoorden in kwarten', sub: 'Links pink op C. C, F, G, C: dezelfde akkoorden als vorige week.', lh: 'c3=5 e3 g3 e3 | c3 f3 a3 f3 | b2 d3 g3 d3 | c3 e3 g3h' },
+      { t: 'Grondtoon, kwint, octaaf', sub: 'Links pink op de lage A. Vingers 5-2-1-2. Am, F, C, G.', lh: 'a2e=5 e3e a3e e3e a2e e3e a3e e3e | f2e c3e f3e c3e f2e c3e f3e c3e | c3e g3e c4e g3e c3e g3e c4e g3e | g2e d3e g3e d3e g2e d3e g3e d3e' },
+      { t: 'Handen samen', sub: 'Rechts pink op de hoge E. Links het patroon van oefening 2. Eerst los oefenen.', rh: 'e5h=5 c5h | c5h a4h | c5h e5h | d5h b4h | e5h c5h | c5h a4h | b4h d5h | a4w', lh: 'a2e=5 e3e a3e e3e a2e e3e a3e e3e | f2e c3e f3e c3e f2e c3e f3e c3e | c3e g3e c4e g3e c3e g3e c4e g3e | g2e d3e g3e d3e g2e d3e g3e d3e | a2e e3e a3e e3e a2e e3e a3e e3e | f2e c3e f3e c3e f2e c3e f3e c3e | g2e d3e g3e d3e g2e d3e g3e d3e | a2e e3e a3e e3e a2h' },
+    ],
+    sessies: [['Level 6, twee rondes', 'Oefening 1 en 2'], ['Level 6, twee rondes', 'Oefening 2 en 3']],
+  },
+  {
+    thema: 'Melodie met gebroken akkoorden',
+    doel: 'Je speelt een melodie rechts terwijl links een gebroken akkoord loopt.',
+    theorie: [
+      'Dit is de vorm van veel van je doelstukken: rechts een rustige melodie, links een lopend patroon.',
+      'Lees links per maat alleen het <b>akkoord</b>. Het patroon blijft vaak hetzelfde, dus je ogen kunnen vooral bij de melodie zijn.',
+      'Speel eerst een paar keer alleen links tot het vanzelf gaat. Pas daarna handen samen, heel langzaam.',
+    ],
+    voorbeelden: [{ c: 'f', n: 'c3e g3e e3e g3e c3e a3e f3e a3e', lab: ['C', 'G', 'E', 'G', 'C', 'A', 'F', 'A'] }],
+    trainer: { levels: [7], let: 'Kijk tijdens de vier noten alvast naar de volgende vraag.' },
+    tempo: 56,
+    oef: [
+      { t: 'C-groot', sub: 'Rechts middelvinger op E, links pink op C.', rh: 'e4=3 d4 e4 g4 | f4h c4h | e4 g4 e4 c4 | d4w | e4 d4 e4 g4 | f4h c4h | d4 e4 f4 d4 | c4w', lh: 'c3e=5 g3e e3e g3e c3e g3e e3e g3e | c3e a3e f3e a3e c3e a3e f3e a3e | c3e g3e e3e g3e c3e g3e e3e g3e | b2e g3e d3e g3e b2e g3e d3e g3e | c3e g3e e3e g3e c3e g3e e3e g3e | c3e a3e f3e a3e c3e a3e f3e a3e | b2e g3e d3e g3e b2e g3e d3e g3e | c3e g3e e3e g3e c3h' },
+      { t: 'A-mineur in drieën', maat: 3, sub: 'Rechts pink op de hoge E, links pink op de lage A. Een rustige wals.', rh: 'e5h=5 d5 | c5h. | e5h d5 | d5h b4 | c5h b4 | a4h c5 | b4h d5 | a4h.', lh: 'a2=5 e3 c3 | f2 c3 a2 | c3 g3 e3 | g2 d3 b2 | a2 e3 c3 | f2 c3 a2 | g2 d3 b2 | a2h.' },
+      { t: 'F-groot', voor: 'F', sub: 'Rechts middelvinger op A, links pink op de lage F.', rh: 'a4h=3 c5h | bb4h f4h | g4 a4 g4h | f4w', lh: 'f2e=5 c3e a2e c3e f2e c3e a2e c3e | f2e d3e bb2e d3e f2e d3e bb2e d3e | e2e c3e g2e c3e e2e c3e g2e c3e | f2e c3e a2e c3e f2h' },
+    ],
+    sessies: [['Level 7, twee rondes', 'Oefening 1, eerst links alleen'], ['Level 7, twee rondes', 'Oefening 2 en 3']],
+  },
+  {
+    thema: 'Voortekening: D en Bes',
+    doel: 'Je leest ook stukken met twee kruisen of twee mollen.',
+    theorie: [
+      '<b>Twee kruisen</b>, op F en C: elke F wordt Fis en elke C wordt Cis. Dit is <b>D-groot</b>.',
+      '<b>Twee mollen</b>, op B en E: elke B wordt Bes en elke E wordt Es. Dit is <b>Bes-groot</b>.',
+      'Kruisen komen altijd in dezelfde volgorde: F, C, G, D. Mollen ook: B, E, A. Handig: bij kruisen ligt de toonsoort <b>één toets boven</b> het laatste kruis (Cis → D). Bij mollen is het de <b>voorlaatste</b> mol (Bes).',
+    ],
+    voorbeelden: [
+      { c: 'g', voor: 'D', n: 'd4 e4 f#4 g4 a4 b4 c#5 d5', lab: ['D', 'E', 'Fis', 'G', 'A', 'B', 'Cis', 'D'] },
+      { c: 'g', voor: 'Bb', n: 'bb3 c4 d4 eb4 f4 g4 a4 bb4', lab: ['Bes', 'C', 'D', 'Es', 'F', 'G', 'A', 'Bes'] },
+    ],
+    trainer: { levels: [8], let: 'Speel hier ook de noten met een mol vlot. Die komen in de oefeningen nu vaker voor.' },
+    tempo: 60,
+    oef: [
+      { t: 'D-groot', voor: 'D', sub: 'Rechts duim op A. Elke C is Cis.', rh: 'a4=1 c#5 e5 c#5 | d5 b4 a4h | b4 c#5 d5 e5 | d5w' },
+      { t: 'D-groot links', voor: 'D', sub: 'Links pink op D. Elke F is Fis.', lh: 'd3=5 f#3 a3 f#3 | g3 e3 a3h | f#3 e3 d3 e3 | d3w' },
+      { t: 'Bes-groot', voor: 'Bb', sub: 'Rechts duim op Bes, onder midden-C. Elke E is Es.', rh: 'bb3=1 d4 f4 d4 | eb4 c4 d4h | c4 d4 eb4 c4 | bb3w' },
+      { t: 'Bes-groot, handen samen', voor: 'Bb', sub: 'Rechts duim op F, links pink op de lage Bes.', rh: 'f4h=1 bb4h | a4 g4 f4h | g4 a4 bb4 c5 | bb4w', lh: 'bb2w=5 | f3w | eb3w | bb2w' },
+    ],
+    sessies: [['Level 8, twee rondes', 'Oefening 1 en 2'], ['Level 8, twee rondes', 'Oefening 3 en 4']],
+  },
+  {
+    thema: 'Alles samen',
+    doel: 'Je bekijkt een nieuw stuk eerst kort en speelt het dan van blad zonder te stoppen.',
+    theorie: [
+      'Neem vóór je een nieuw stuk speelt <b>30 seconden</b> om te kijken: 1. de sleutels, 2. de voortekening (welke zwarte toetsen?), 3. de maatsoort, 4. waar je handen beginnen, 5. lastige plekken in het ritme.',
+      'Speel dan langzaam en <b>stop niet</b> bij een fout. Doorspelen is de belangrijkste vaardigheid van blad lezen.',
+      'Na deze week ben je klaar voor makkelijke versies van je doelstukken. Begin bijvoorbeeld met een eenvoudige versie van Una Mattina of Kiss the Rain.',
+    ],
+    voorbeelden: [],
+    trainer: { levels: [4, 8], let: 'Speel de levels die het langzaamst gaan. De trainer houdt je zwakke noten bij.' },
+    tempo: 60,
+    oef: [
+      { t: 'E-mineur', voor: 'G', sub: 'Rechts duim op E, links pink op de lage E. Links blijft je hand bijna stil.', rh: 'b4h=5 g4h | g4h e4h | g4 a4 b4h | a4h f#4h | b4h g4h | e4 f#4 g4h | f#4 g4 a4h | e4w', lh: 'e2e=5 b2e e3e b2e e2e b2e e3e b2e | e2e c3e g2e c3e e2e c3e g2e c3e | d2e b2e g2e b2e d2e b2e g2e b2e | d2e a2e f#2e a2e d2e a2e f#2e a2e | e2e b2e e3e b2e e2e b2e e3e b2e | e2e c3e g2e c3e e2e c3e g2e c3e | d2e a2e f#2e a2e d2e a2e f#2e a2e | e2e b2e e3e b2e e2h' },
+      { t: 'Wals in F', voor: 'F', maat: 3, sub: 'Rechts middelvinger op A, links pink op de lage F.', rh: 'a4h=3 g4 | g4h. | a4 bb4 c5 | bb4h a4 | a4h c5 | g4h. | g4 a4 bb4 | f4h.', lh: 'f2=5 a2 c3 | e2 g2 c3 | f2 a2 c3 | f2 bb2 d3 | f2 a2 c3 | e2 g2 c3 | e2 g2 c3 | f2h.' },
+      { t: 'D-groot met akkoorden', voor: 'D', sub: 'Rechts duim op A. Links akkoorden: D, A, G, A, D, G, A, D.', rh: 'a4=1 c#5 e5 d5 | c#5h a4h | b4 d5 c#5 b4 | a4w | d5 c#5 b4 a4 | b4h d5h | c#5 b4 a4 c#5 | d5w', lh: 'd3+f#3+a3w | c#3+e3+a3w | d3+g3+b3w | c#3+e3+a3w | d3+f#3+a3w | d3+g3+b3w | c#3+e3+a3w | d3+f#3+a3w' },
+    ],
+    sessies: [['Level 4 en 8, elk één ronde', 'Oefening 1, eerst 30 seconden kijken'], ['Level 4 en 8, elk één ronde', 'Oefening 2 en 3, eerst 30 seconden kijken']],
+  },
 ].map((w, i) => ({ nr: i + 1, ...w }));
 
 /* Nog te bouwen; staan alvast in de keuzelijst. */
-export const STRAKS = ['Kruisen en mollen', 'Voortekening: G en F', 'Mineur: Am en Em', 'Akkoorden lezen', 'Gebroken akkoorden',
-  'Melodie met gebroken akkoorden', 'Voortekening: D en Bes', 'Alles samen']
-  .map((thema, i) => ({ nr: WEKEN.length + 1 + i, thema }));
+export const STRAKS = [];

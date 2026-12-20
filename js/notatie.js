@@ -55,7 +55,31 @@ export function voorteken(x, step, a, c, base, col = 'var(--ink)') {
     return groot(`<line x1="${x - 3}" x2="${x - 3}" y1="${y - 17}" y2="${y + 5}" stroke="${col}" stroke-width="1.3"/>`
       + `<path d="M${x - 3} ${y + 5} C${x + 4} ${y + 1} ${x + 8} ${y - 5} ${x + 2} ${y - 6} C${x} ${y - 6.3} ${x - 2} ${y - 5} ${x - 3} ${y - 3} L${x - 3} ${y - 0.5} C${x - 1} ${y - 3.5} ${x + 3.5} ${y - 4} ${x + 1.5} ${y + 0.5} Z" fill="${col}"/>`);
   }
+  if (a === 'n') {  // herstellingsteken ♮
+    return groot(`<g stroke="${col}">`
+      + `<line x1="${x - 3}" x2="${x - 3}" y1="${y - 12}" y2="${y + 5}" stroke-width="1.2"/>`
+      + `<line x1="${x + 3}" x2="${x + 3}" y1="${y - 5}" y2="${y + 12}" stroke-width="1.2"/>`
+      + `<line x1="${x - 3}" x2="${x + 3}" y1="${y - 2.5}" y2="${y - 5}" stroke-width="2.4"/>`
+      + `<line x1="${x - 3}" x2="${x + 3}" y1="${y + 5}" y2="${y + 2.5}" stroke-width="2.4"/></g>`);
+  }
   return '';
+}
+
+/* Voortekening (toonsoort): aantal kruisen (+) of mollen (−). */
+export const TOONSOORT = { C: 0, G: 1, D: 2, F: -1, Bb: -2 };
+const KRUIS_PLEK = [38, 35, 39, 36, 33, 37, 34], MOL_PLEK = [34, 37, 33, 36, 32, 35, 31];  // in de vioolsleutel
+/* Welke noten (0 = C … 6 = B) standaard een kruis of mol krijgen in deze toonsoort. */
+export function toonAlt(toon) {
+  const n = TOONSOORT[toon || 'C'], alt = [0, 0, 0, 0, 0, 0, 0];
+  (n > 0 ? KRUIS_PLEK : MOL_PLEK).slice(0, Math.abs(n)).forEach(s => { alt[s % 7] = Math.sign(n); });
+  return alt;
+}
+/* Tekent de voortekening vanaf x; geeft { svg, breed } terug. */
+export function voortekening(x, toon, c, base) {
+  const n = TOONSOORT[toon || 'C'], d = c === 'g' ? 0 : -14;
+  const svg = (n > 0 ? KRUIS_PLEK : MOL_PLEK).slice(0, Math.abs(n))
+    .map((s, i) => voorteken(x + 4 + i * 10, s + d, Math.sign(n), c, base)).join('');
+  return { svg, breed: n ? Math.abs(n) * 10 + 8 : 0 };
 }
 
 /* Eén noot. dur = lengte in tellen (0.5 achtste, 1 kwart, 1.5 kwart met punt, 2 half, 3 half met punt, 4 heel).
@@ -100,4 +124,16 @@ export function rust(x, dur, base, col = 'var(--ink)') {
   if (dur === 2) return `<rect x="${x - 7}" y="${base - 25}" width="14" height="5" fill="${col}"/>`;  // ligt op de middelste lijn
   if (dur === 1) return `<path d="M${x - 3} ${base - 35} L${x + 4} ${base - 26} C${x} ${base - 22} ${x} ${base - 20} ${x + 5} ${base - 13} C${x - 1} ${base - 16} ${x - 4} ${base - 12} ${x + 1} ${base - 6} C${x - 9} ${base - 10} ${x - 6} ${base - 18} ${x} ${base - 16} L${x - 5} ${base - 23} C${x - 1} ${base - 27} ${x} ${base - 30} ${x - 3} ${base - 35} Z" fill="${col}"/>`;
   return `<circle cx="${x - 3}" cy="${base - 25}" r="2.6" fill="${col}"/><path d="M${x - 4} ${base - 23} Q${x + 2} ${base - 21} ${x + 5} ${base - 27} L${x} ${base - 9}" fill="none" stroke="${col}" stroke-width="1.5"/>`;
+}
+
+/* Akkoord: meerdere noten op één steel (geen secundes). */
+export function akkoord(x, stappen, dur, c, base, col = 'var(--ink)') {
+  const bot = CL[c].bot, ss = [...stappen].sort((a, b) => a - b), lo = ss[0], hi = ss[ss.length - 1];
+  let o = ss.map(s => note(x, s, dur, c, base, col, false)).join('');
+  if (dur < 4) {
+    o += lo + hi < 2 * (bot + 4)
+      ? `<line x1="${x + 5.6}" x2="${x + 5.6}" y1="${yy(lo, bot, base) - 1}" y2="${yy(hi, bot, base) - 34}" stroke="${col}" stroke-width="1.3"/>`
+      : `<line x1="${x - 5.6}" x2="${x - 5.6}" y1="${yy(hi, bot, base) + 1}" y2="${yy(lo, bot, base) + 34}" stroke="${col}" stroke-width="1.3"/>`;
+  }
+  return o;
 }

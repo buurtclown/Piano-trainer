@@ -23,7 +23,7 @@ const huidige = () => (WEKEN.find(w => !isAf(w.nr)) || WEKEN[WEKEN.length - 1]).
 
 function tekenKeuze() {
   $('weekkeuze').innerHTML = WEKEN.map(w => `<option value="${w.nr}">Week ${w.nr} · ${w.thema}${isAf(w.nr) ? ' ✓' : ''}</option>`).join('')
-    + `<optgroup label="Komt binnenkort">${STRAKS.map(w => `<option disabled>Week ${w.nr} · ${w.thema}</option>`).join('')}</optgroup>`;
+    + (STRAKS.length ? `<optgroup label="Komt binnenkort">${STRAKS.map(w => `<option disabled>Week ${w.nr} · ${w.thema}</option>`).join('')}</optgroup>` : '');
   $('weekkeuze').value = nu;
   $('weekstand').textContent = `${afgerond().length} van ${WEKEN.length + STRAKS.length} weken afgerond`;
 }
@@ -41,7 +41,8 @@ function slot(w) {
   if (!isAf(w.nr)) return `<p>Lukken de oefeningen rustig en zonder te stoppen? Dan is deze week klaar. Een week mag gerust langer duren.</p>
     <button class="go" data-af>Week succesvol afgerond</button>`;
   return `<p class="weekaf">✓ Week ${w.nr} is afgerond</p>
-    ${volgende ? '' : `<p>Dit is voorlopig de laatste week. Week ${w.nr + 1} t/m ${WEKEN.length + STRAKS.length} komen binnenkort.</p>`}
+    ${volgende ? '' : STRAKS.length ? `<p>Dit is voorlopig de laatste week. Week ${w.nr + 1} t/m ${WEKEN.length + STRAKS.length} komen binnenkort.</p>`
+    : '<p>Dit was de laatste week. Gefeliciteerd! Kies nu een makkelijke versie van een van je doelstukken en lees die zoals in week 20.</p>'}
     <p class="knoppen">${volgende ? `<button class="go" data-week="${w.nr + 1}">Naar week ${w.nr + 1}</button>` : ''}<button class="sec" data-terug>Vinkje weghalen</button></p>`;
 }
 
